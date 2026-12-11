@@ -1,6 +1,6 @@
 ---
 title: Bill of Materials
-nav_order: 5
+nav_order: 8
 ---
 
 # Bill Of Materials
