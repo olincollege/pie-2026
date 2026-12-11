@@ -3,6 +3,6 @@ title: Mechanical
 nav_order: 6
 ---
 
-# Getting started
+# Mechanical Architecture
 
-![Mechanical Architecture Diagram](<carnival-teddy/Mechanical Arch Diagram.jpg>)
+![Mechanical Architecture Diagram](Mechanical%20Arch%20Diagram.jpg)
