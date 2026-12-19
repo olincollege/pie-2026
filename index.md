@@ -28,7 +28,7 @@ Click on a link below to visit the website for that team's project.
 
 [xpod](https://olincollege.github.io/pie-2026/xpod)
 
-[Mason-Cold Ones](https://olincollege.github.io/pie-2026/mason-cold-ones)
+[Line-Painting Robot](https://olincollege.github.io/pie-2026/line-painting-robot)
 
 [Carnival Teddy](https://olincollege.github.io/pie-2026/carnival-teddy)
 
@@ -36,7 +36,7 @@ Click on a link below to visit the website for that team's project.
 
 [Three Quarters](https://olincollege.github.io/pie-2026/three-quarters/example-css-page/)
 
-[Five Girls](https://olincollege.github.io/pie-2026/five-girls)
+[Five Girls](https://olincollege.github.io/pie-2026/five-girls/final.html)
 
 [The Grippers](https://olincollege.github.io/pie-2026/the-grippers)
 
