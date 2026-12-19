@@ -2,458 +2,1136 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Principles of Integrated Engineering (PIE) Example Project Page</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Frosting Factory — Project Showcase</title>
+    <style>
+        :root {
+            --bg-blush: #fff5f8;
+            --surface: #ffffff;
+            --surface-soft: #ffe6ef;
+            --pink-100: #ffd1e3;
+            --pink-200: #ff9ec4;
+            --pink-400: #ff4d94;
+            --pink-500: #e91e78;
+            --pink-700: #9e1050;
+            --text-main: #2b1220;
+            --text-muted: #6e4258;
+            --border: #f5c2d7;
+            --shadow: 0 10px 28px rgba(158, 16, 80, 0.08);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(180deg, #ffeef4 0%, var(--bg-blush) 45%, #fff9fb 100%);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ff5ca1 0%, #e01b70 65%, #b8115a 100%);
+            color: #ffffff;
+            padding: 2.5rem 1.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 6px 24px rgba(184, 17, 90, 0.22);
+        }
+
+        header .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 0.25rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.75rem;
+        }
+
+        header h1 {
+            font-size: clamp(2rem, 4.5vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            max-width: 720px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+            color: #ffeaf2;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 1.5rem 1.25rem 3.5rem;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            justify-content: center;
+            margin-bottom: 1.75rem;
+        }
+
+        .tab-btn {
+            background: var(--surface);
+            color: var(--pink-700);
+            border: 2px solid var(--border);
+            padding: 0.7rem 1.35rem;
+            border-radius: 999px;
+            font-size: 0.96rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 3px 10px rgba(233, 30, 120, 0.06);
+        }
+
+        .tab-btn:hover {
+            background: var(--surface-soft);
+            border-color: var(--pink-400);
+            transform: translateY(-1px);
+        }
+
+        .tab-btn.active {
+            background: var(--pink-500);
+            color: #ffffff;
+            border-color: var(--pink-500);
+            box-shadow: 0 6px 18px rgba(233, 30, 120, 0.28);
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.6rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .card h2 {
+            color: var(--pink-700);
+            font-size: 1.45rem;
+            margin-bottom: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card h3 {
+            color: var(--pink-500);
+            font-size: 1.12rem;
+            margin: 1.25rem 0 0.5rem;
+        }
+
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: var(--pink-500);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.94rem;
+            padding: 0.65rem 1.2rem;
+            border-radius: 10px;
+            margin-top: 0.6rem;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .link-btn:hover {
+            background: var(--pink-700);
+            transform: translateY(-1px);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 1rem;
+            margin: 1.25rem 0 0.25rem;
+        }
+
+        .stat-box {
+            background: var(--surface-soft);
+            border: 1px solid var(--pink-200);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .stat-box .value {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--pink-700);
+        }
+
+        .stat-box .label {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 0.75rem;
+        }
+
+        .member-card {
+            background: #fff8fb;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .member-card .name {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .member-card .role {
+            font-size: 0.9rem;
+            color: var(--pink-700);
+            margin-top: 0.2rem;
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin-top: 0.85rem;
+        }
+
+        .diagram-box {
+            background: #fff8fb;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 0.85rem;
+        }
+
+        .diagram-box img {
+            width: 100%;
+            max-height: 540px;
+            object-fit: contain;
+            display: block;
+            background: #ffffff;
+            padding: 0.5rem;
+        }
+
+        .photo-card {
+            background: #fff8fb;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+            background: #ffe6f0;
+        }
+
+        .photo-card.cad-card img {
+            object-fit: contain;
+            background: #ffffff;
+            padding: 0.5rem;
+        }
+
+        .photo-caption {
+            padding: 0.8rem 0.95rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .photo-caption strong {
+            display: block;
+            color: var(--pink-700);
+            font-size: 0.95rem;
+        }
+
+        .photo-caption span {
+            color: var(--text-muted);
+            font-size: 0.84rem;
+        }
+
+        pre {
+            background: #240b18;
+            color: #ffd9ea;
+            padding: 1rem 1.15rem;
+            border-radius: 12px;
+            overflow-x: auto;
+            font-size: 0.86rem;
+            line-height: 1.48;
+            margin: 0.6rem 0 1.1rem;
+            border: 1px solid #591c3a;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 0.75rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+        }
+
+        th,
+        td {
+            padding: 0.7rem 0.85rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--surface-soft);
+            color: var(--pink-700);
+            font-weight: 700;
+        }
+
+        tr:hover td {
+            background: #fff9fc;
+        }
+
+        .total-row td {
+            font-weight: 700;
+            background: #ffeef5;
+            color: var(--pink-700);
+        }
+
+        .grand-total td {
+            font-weight: 800;
+            background: var(--pink-100);
+            color: var(--pink-700);
+            font-size: 1rem;
+        }
+
+        ul.clean-list {
+            padding-left: 1.25rem;
+            margin-top: 0.5rem;
+        }
+
+        ul.clean-list li {
+            margin-bottom: 0.45rem;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 1.2rem;
+            }
+        }
+    </style>
 </head>
 
 <body>
-
     <header>
-        <h1>Frosting Factory Project Page</h1>
-        <nav>
-            <ul>
-                <li><a href="#homepage">Homepage</a></li>
-                <li><a href="#budget-breakdown">Budget Breakdown</a></li>
-                <li><a href="#data-energy-flow">Data and Energy Flow</a></li>
-                <li><a href="#software">Software</a></li>
-                <li><a href="#electrical">Electrical</a></li>
-                <li><a href="#mechanical">Mechanical</a></li>
-                <li><a href="#integrated-architecture">Integrated System Architecture</a></li>
-                <li><a href="#prototype">Prototype</a></li>
-            </ul>
-        </nav>
+        <div class="badge">SEMI-AUTOMATED CUPCAKE DECORATOR</div>
+        <h1>The Frosting Factory</h1>
+        <p>A conveyor-belt cupcake decorating machine that extrudes a dollop of frosting, adds a dash of sprinkles, and
+            delivers finished cupcakes to a presentation platter.</p>
     </header>
 
+    <main class="container">
+        <nav class="tabs" role="tablist" aria-label="Project Sections">
+            <button class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">Overview &amp;
+                Team</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="design">System Design</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="bom">BOM &amp; End of Life</button>
+        </nav>
 
-    <section id="homepage">
-        <h2>Homepage</h2>
-        <h3>Frosting Factory</h3>
-        <blockquote>PIE Project Website</blockquote>
+        <!-- TAB 1: OVERVIEW & TEAM -->
+        <section id="overview" class="tab-panel active" role="tabpanel">
+            <div class="card">
+                <h2>Project Overview</h2>
+                <p>
+                    The Frosting Factory is a semi-automated cupcake decorating conveyor belt that takes a bare cupcake,
+                    swirls a dollop of frosting, adds a dash of sprinkles, and presents the finished product at the
+                    other end. The main functional goals set out to hit were automated, multi-station decoration within
+                    a 3&times;3&times;3 ft footprint and $250 budget.
+                </p>
+                <p style="margin-top: 0.75rem;">
+                    To use the machine, a user must press the start button, place the cupcake within the guidelines on
+                    the moving conveyor belt, and simply wait on the other side. Once the cupcake is placed on the
+                    conveyor belt, it runs underneath the frosting assembly, stopping dead center when it triggers a
+                    calibrated line break sensor. Once it stops, the frosting assembly lowers, extrudes a dollop of
+                    frosting, and raises back up out of the way. The cupcake continues on to its next stop, where a few
+                    shakes of sprinkles finish it off. The cupcake slides off to the presentation platter and is ready
+                    to enjoy.
+                </p>
+                <p style="margin-top: 0.75rem;">
+                    The final machine met all of our initial goals, however during initial integration we realized we
+                    would need to utilize the optional budget extension of $350, enabling more early prototyping and
+                    testing. It utilizes sensors and timing to actuate two decorating stations, and stands at
+                    2.5&times;1.3&times;2.5 ft.
+                </p>
 
-        <h3>Team Members</h3>
-        <ul>
-            <li><strong>Dionysus Lively</strong> - Project Manager and E-Lead</li>
-            <li><strong>Zen Mir-Scaer</strong> - Software and Electrical Lead</li>
-            <li><strong>Douglas Sanchez</strong> - Mechanical Designer</li>
-            <li><strong>Benjamin Solomon</strong> - Mechanical Designer</li>
-            <li><strong>Allie Vu</strong> - Mechanical Designer</li>
-
-        </ul>
-
-        <h3>Project Summary</h3>
-        <p>The Frosting Factory is a semi autonomous cupcake froster made by a group of 5 students.
-        </p>
-
-        <h3>Current (TODO: FINAL) Product Images</h3>
-        <div class="image-container">
-            <img src="media/Front_System_12_10.jpeg" alt="Final Product Image Front">
-            <figcaption>Front of System - 12/10</figcaption>
-        </div>
-        <div class="image-container">
-            <img src="media/Full_System_12_10.jpeg" alt="Final Product Image Full View">
-            <figcaption>Full System - 12/10</figcaption>
-        </div>
-    </section>
-
-    <!-- NOTE: Extra css formatting, may use later -->
-    <!-- <head>
-            <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-            <link type="text/css" rel="stylesheet" href="resources/sheet.css">
-            <style type="text/css">
-                .ritz .waffle a {
-                    color: inherit;
-                }
-
-                .ritz .waffle .s1 {
-                    background-color: #ffffff;
-                    text-align: left;
-                    color: #000000;
-                    font-size: 11pt;
-                    white-space: normal;
-                    overflow: hidden;
-                    word-wrap: break-word;
-                    padding: 2px 3px 2px 3px;
-                }
-
-                .ritz .waffle .s4 {
-                    background-color: #ffffff;
-                    text-align: left;
-                    color: #000000;
-                    font-size: 11pt;
-                    white-space: nowrap;
-                    padding: 2px 3px 2px 3px;
-                }
-
-                .ritz .waffle .s2 {
-                    background-color: #ffffff;
-                    text-align: left;
-                    text-decoration: underline;
-                    text-decoration-skip-ink: none;
-                    -webkit-text-decoration-skip: none;
-                    color: #1155cc;
-                    font-size: 11pt;
-                    white-space: normal;
-                    overflow: hidden;
-                    word-wrap: break-word;
-                    padding: 2px 3px 2px 3px;
-                }
-
-                .ritz .waffle .s5 {
-                    background-color: #ffffff;
-                    text-align: right;
-                    color: #0f1111;
-                    font-size: 11pt;
-                    white-space: nowrap;
-                    padding: 2px 3px 2px 3px;
-                }
-
-                .ritz .waffle .s0 {
-                    background-color: #ffffff;
-                    text-align: center;
-                    font-weight: bold;
-                    color: #000000;
-                    font-size: 11pt;
-                    vertical-align: middle;
-                    white-space: normal;
-                    overflow: hidden;
-                    word-wrap: break-word;
-                    padding: 2px 3px 2px 3px;
-                }
-
-                .ritz .waffle .s3 {
-                    background-color: #ffffff;
-                    text-align: right;
-                    color: #000000;
-                    font-size: 11pt;
-                    white-space: normal;
-                    overflow: hidden;
-                    word-wrap: break-word;
-                    padding: 2px 3px 2px 3px;
-                }
-            </style>
-        </head> -->
-    <hr>
-
-    <section id="budget-breakdown">
-        <h2>Budget Breakdown</h2>
-
-        <body>
-            <div class="ritz grid-container" dir="ltr">
-                <table class="waffle grid-minimized" cellspacing="0" cellpadding="0">
-                    <thead>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th>Component</th>
-                            <th>Description</th>
-                            <th>Link</th>
-                            <th>Unit Cost</th>
-                            <th>Quantity </th>
-                            <th>Total Cost</th>
-                        </tr>
-                        <tr>
-                            <td class="s1">Cupcake testing supplies</td>
-                            <td class="s1">Testing Frosting Extrusion</td>
-                            <td class="s2"><a target="_blank" href="https://www.shopmarketbasket.com/">Market Basket</a>
-                            </td>
-                            <td class="s3">$8.00</td>
-                            <td class="s3">1</td>
-                            <td class="s3">$8.00</td>
-                        </tr>
-                        <tr>
-                            <td class="s1">Roller Ball Bearings</td>
-                            <td class="s1">10Pcs 1/2" Roller Ball Bearings for Conveyer Belt</td>
-                            <td class="s2"><a target="_blank"
-                                    href="https://www.amazon.com/clp/B0C5M7JB6K?lv=shuf&amp;crid=2XFKTXJWG6FJT&amp;keywords=bearings+1%2F2+id&amp;sprefix=bearings+1%2F2+id%2Caps%2C203&amp;dib_tag=se&amp;dib=eyJ2IjoiMSJ9.sqyUeWBYkfCwGtGw2BKG8LsaWbzDAYnvUnBtqnHmVsEJJRbFTx0Xy-5Ju1Yq_N0D5csoORy9gvEx03MUpfLAaRXA5jJkhyj1kT-BK7XmPU8iiHkciXyHw3USQBXh_PqFEgxZuhPxBUbVfy_cERtzyjnC5M2slLRx7d1N6BpvyHVAfuT0k3wPjU-rVSTMLcKdjOEEkT_aFYNJGcBJuyXLTmdbO0xpeu59aIwsZjAelxE.utFQXJcG4Yn5u5cdV_jOtwSIKXlwx_qutoXf6yDsZA0&amp;qid=1793130052&amp;sr=8-3&amp;channelId=500&amp;ref_=sr_1_3">Amazon</a>
-                            </td>
-                            <td class="s3">$6.99</td>
-                            <td class="s3">1</td>
-                            <td class="s3">$6.99</td>
-                        </tr>
-                        <tr>
-                            <td class="s1">Lead Screw</td>
-                            <td class="s1">8mm x 25cm Lead Screw</td>
-                            <td class="s2"><a target="_blank"
-                                    href="https://www.servocity.com/3501-series-lead-screw-8mm-lead-4-start-250mm-length/">Servo
-                                    City</a></td>
-                            <td class="s3">$8.99</td>
-                            <td class="s3">4</td>
-                            <td class="s3">$35.96</td>
-                        </tr>
-                        <tr>
-                            <td class="s1">Coupler</td>
-                            <td class="s1">Coupler for 8mm Lead Screw</td>
-                            <td class="s2"><a target="_blank"
-                                    href="https://www.servocity.com/8mm-to-8mm-set-screw-shaft-coupler/">Servo City</a>
-                            </td>
-                            <td class="s3">$4.99</td>
-                            <td class="s3">1</td>
-                            <td class="s3">$4.99</td>
-                        </tr>
-                        <tr>
-                            <td class="s1">Large Stepper Motor</td>
-                            <td class="s1">Nema 23 Stepper Motor for Frosting Extrusion</td>
-                            <td class="s2"><a target="_blank"
-                                    href="https://www.amazon.com/YEJMKJ-Stepper-184-1oz%C2%B7-Bipolar-%CF%866-35mm/dp/B0FHHVXK7Q/ref=sr_1_2_sspa?crid=DY1RYD17SU2&amp;dib=eyJ2IjoiMSJ9.ZsbeGlyAFyyDRJIaRc6SsWXG7dIHl1MXc80xkF4aDRfx8RVp3SWtFiw6j5tHNfiuj0sQ0CzlD08FBE714_O5-11EUHF9k4ixdDGcK1KRfRivbM41NmbpUUHG8mOZwVaedfrfVPfgga-RE_YYpBbXVNoDTR08TTpzKTKucUzqV1iAqErOTvn99J05f50V0Z5cBEccLrTY7UWu_X_t2NK2TlddgoYeNxuNKTpgc9lSea0.zLNWO7-aE4EnKMr-gNpmsHz4-D3GxCoM2xF3QnYDPWI&amp;dib_tag=se&amp;keywords=nema+23+stepper+motor&amp;qid=1793381672&amp;sprefix=nema+23%2Caps%2C152&amp;sr=8-2-spons&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&amp;psc=1">Amazon</a>
-                            </td>
-                            <td class="s3">$27.99</td>
-                            <td class="s3">1</td>
-                            <td class="s3">$27.99</td>
-                        </tr>
-                        <tr>
-                            <td class="s1">Lead Screw Nut </td>
-                            <td class="s1">Screw Nut for 8mm Thread</td>
-                            <td class="s2"><a target="_blank"
-                                    href="https://www.gobilda.com/3508-series-lead-screw-nut-for-v-guide-8mm-lead-4-start-14mm-width-32mm-height/?setCurrencyId=1&amp;sku=3508-0804-1432&amp;gad_source=4&amp;gad_campaignid=12299979486&amp;gbraid=0AAAAAC78-tNIjYykyreFcz67dJGOtxPuk&amp;gclid=CjwKCAiAqabXBhBUEiwAw_SQpY3QUN_h5bJ9wmqa9Kli8LkcobWXp8exNn-VU8KC2KEUG-4kwztFOBoCbFgQAvD_BwE">GoBilda</a>
-                            </td>
-                            <td class="s3">$9.99</td>
-                            <td class="s3">1</td>
-                            <td class="s3">$9.99</td>
-                        </tr>
-                        <tr>
-                            <td class="s1">Aluminum Shafts</td>
-                            <td class="s1">1/2in x 2ft Conveyor Shafts for Movement</td>
-                            <td class="s2"><a target="_blank"
-                                    href="https://www.mcmaster.com/8974K28-8974K262/">McMaster</a></td>
-                            <td class="s3">$5.77</td>
-                            <td class="s3">1</td>
-                            <td class="s3">$5.77</td>
-                        </tr>
-                        <tr>
-                            <td class="s4">Timing Belt</td>
-                            <td class="s1">Timing Belt for Lead Screws</td>
-                            <td class="s2"><a target="_blank"
-                                    href="https://www.amazon.com/uxcell-Timing-Closed-500-2GT-6-Printer/dp/B0CMT62G3M/ref=sr_1_4?channelId=500&amp;clpRedir=Y&amp;dib=eyJ2IjoiMSJ9.12-8PtTGa14xrC26rSCi64yGbnoy2e0VCzK90YIcz1bQwP9p-rm95OnZC4RcB5PluAkg92jkV6Bh48f-sCL-UFJEsdzzTqY0MVuROohOp-lx22QLML4kFR8M95u31IhhHCzRBctW4E1EFqqDiErsKZ546e7zivoEcwblH0y-efi_Yhg6dj6qdgGpHuyKkxgfJms5cDWklQ_ge-k8gnePyLs4rMlqP9O9KRJ3bACqNOo.ek_u2UrYz12StIC7vUF-lnukkon9GePG_SXHViLgLhk&amp;dib_tag=se&amp;keywords=500mm%2Bgt2%2Bbelt&amp;plpRedirect=mhFallback&amp;qid=1794942314&amp;sr=8-4&amp;th=1">Amazon</a>
-                            </td>
-                            <td class="s3">$8.39</td>
-                            <td class="s3">1</td>
-                            <td class="s3">$8.39</td>
-                        </tr>
-                        <tr>
-                            <td class="s1">Cupcake froster</td>
-                            <td class="s1">11.2" Froster</td>
-                            <td class="s2"><a target="_blank"
-                                    href="https://www.amazon.com/Decorating-Stainless-Frosting-Beginners-Professionals/dp/B0H8X461DT/ref=sr_1_2_sspa?crid=1DCBBWK6JXAO6&amp;dib=eyJ2IjoiMSJ9.8JzIb0OCbdknFvwWyQ3vE2u4YZRhY1a0qRsgcO1M979cumELp-YS0-blhJpQ8vukv09gPRA80y0o8lZ0WEc03zArqzixfci4R93M2xIutZ0ZhnkqXM2zRD28ZyfSPvcJwr2lR57ot1HZp8gUsCwaspILjyHjjuCIgqGeZPUgaHCCQL8IOhHrnTlQFnfv_U4QTlG7qZ1KeFIroyrJkdy2xsk7B6PzAEsnBbjBg09uTHk.Wqrm9QQG8XgeOImVHSoEMI0eaCviSXjF4jb96X9VBvg&amp;dib_tag=se&amp;keywords=large%2Bcupcake%2Bsyringe%2Bfrosters%2Bfor%2Bfactory&amp;qid=1793384448&amp;s=financial&amp;sprefix=largecupcake%2Bsyringe%2Bfrosters%2Bfor%2Bfactory%2Cfinancial%2C96&amp;sr=1-2-spons&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&amp;th=1">Amazon</a>
-                            </td>
-                            <td class="s3">$16.55</td>
-                            <td class="s3">1</td>
-                            <td class="s3">$16.55</td>
-                        </tr>
-                        <tr>
-                            <td class="s4">Brass Lead Screw Nuts</td>
-                            <td class="s1">6Pcs 8mm Lead Screw Nuts to Connect Plates</td>
-                            <td class="s2"><a target="_blank"
-                                    href="https://www.amazon.com/clp/B0DPC4X7ZZ?lv=shuf&amp;crid=17NSPQJTYG7R3&amp;keywords=lead%2Bscrew%2Bnut%2B8mm%2B10%2Bpack&amp;sprefix=lead%2Bscrew%2Bnut%2B8mm%2B10%2Bpack%2Caps%2C140&amp;th=1&amp;dib_tag=se&amp;dib=eyJ2IjoiMSJ9.zVNAwYAe2k7aSFQf8xO46aNfq8O9xZ2YshKHIm1eL6u1RdFqfTPh1ljGwQxjyD1vEkgHA9lMzBjt012PLGJqHH_zdGRrxjOpw1Uerr_QMcpYCVkd_sPSwf_tVXLm7HhYuncXXPYlAMMuIuQcbpVF-W8vNgguylcU4KepvIj326lT-KoNNjVHjlC3ujVWKkiN0VS09Y2bY7dcJ-_OQXNH5I8u0CERKkWfTsNxDeqf7os.TEXLRmXj1WlNPUWU_4HS7BT5Wu8hkDyeR5OYAo2MGZw&amp;qid=1795030629&amp;sr=8-4&amp;channelId=500&amp;ref_=sr_1_4">Amazon</a>
-                            </td>
-                            <td class="s3">$9.99</td>
-                            <td class="s3">1</td>
-                            <td class="s3">$9.99</td>
-                        </tr>
-                        <tr>
-                            <td class="s1">24-5v Buck</td>
-                            <td class="s1">Buck Regulator to 5v for Arduino</td>
-                            <td class="s2"><a target="_blank"
-                                    href="https://www.amazon.com/AOICRIE-Converter-Adjustable-Step-Down-Stabilizer/dp/B0F2SDZ28Q/ref=sr_1_6?crid=22ZVM75TVS9PH&amp;dib=eyJ2IjoiMSJ9._XmiYI_G182Kjx_V-sTxKDFRFaE8novzPZL9O9-0sam6XfVtD0ZV5anryFB4q8Lftq0dDLy15EwNG6DksyGj9R-2uCbV3BJT3aPWCObBrRCUnGa1wuMRriU5ldYlWWMFSR46B8xAnFiPbwC6EQa2pXdS3rcueAap6A6SDb5ypCd0NdZjDgvLj_TFhEWZ7-wkVt5E_TbtXjzhLldmKOSy2h-PZHPCHiLiffbTf-wVfqQ.BM5TxBSpv3wJaYtYUAnKk7rdtkpNXAKM2o-vcqna_UQ&amp;dib_tag=se&amp;keywords=24v+to+5v+dc+buck+regulator&amp;qid=1795041942&amp;sprefix=24v+to+5v+dc+buck+regulato%2Caps%2C181&amp;sr=8-6">Amazon</a>
-                            </td>
-                            <td class="s3">$5.99</td>
-                            <td class="s3">1</td>
-                            <td class="s3">$5.99</td>
-                        </tr>
-                        <tr>
-                            <td class="s1">24-2v Buck</td>
-                            <td class="s1">Buck Regulator to 12v for Arduino</td>
-                            <td class="s2"><a target="_blank"
-                                    href="https://www.amazon.com/Joinfworld-Converter-Regulator-Waterproof-Pre-Wired/dp/B0H4VHD3TW/ref=sr_1_1_sspa?crid=JU4ZBJNQ9FOF&amp;dib=eyJ2IjoiMSJ9.ja3ImyCEdgjR9VwedtFt5tGAJiTgb6k-vsoxo6wxHHlplLpi6oowPK2p0t8y-BZTnifCnXpMi9Zn285CQKBI08nyO6f8FFduQkRVhW5Lr90ZZAk_Q9IAk42fYNehOXM5QuJt5z1EhEexgIMtovTWPOIKHzRI7VuzwDkS8smqRJC-8Vkg-REWGf3-0zgB81qzVm2lUSMsKB8xkKykkf42vwXtjKq_5y8_VKQhJSIUMGg.C2hvG7m5qsf-InILZyrJle4ViS2KryE8ypPZq0RVZqo&amp;dib_tag=se&amp;keywords=24v+to+12+dc+buck+regulator&amp;qid=1795198901&amp;sprefix=24v+to+12+dc+buck+regulator%2Caps%2C111&amp;sr=8-1-spons&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&amp;psc=1">Amazon</a>
-                            </td>
-                            <td class="s5">$14.78</td>
-                            <td class="s3">1</td>
-                            <td class="s3">$14.78</td>
-                        </tr>
-                        <tr>
-                            <td class="s1">DC Motor Driver</td>
-                            <td class="s1">DC Motor Driver for Gear Motor</td>
-                            <td class="s2"><a target="_blank"
-                                    href="https://www.amazon.com/SEOJANW-BTS7960-H-Bridge-Protection-Opto-Isolation/dp/B0GCVDD8Y4/ref=sr_1_6_sspa?keywords=24v%2Bdc%2Bmotor%2Bdriver&amp;qid=1795041780&amp;s=industrial&amp;sr=1-6-spons&amp;srcWidgetTemplate=SEARCH_RESULTS&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9tdGY&amp;th=1">Amazon</a>
-                            </td>
-                            <td class="s3">$9.99</td>
-                            <td class="s3">1</td>
-                            <td class="s3">$9.99</td>
-                        </tr>
-                        <tr>
-                            <td class="s1">Stepper Motor Driver</td>
-                            <td class="s1">Stepper Motor Driver for Nema 23</td>
-                            <td class="s2"><a target="_blank"
-                                    href="https://www.amazon.com/dp/B0GZK6P55F?lv=shuf&amp;nsdOptOutParam=true&amp;crid=3PK1GTPK8D93E&amp;keywords=Oukeda%2BTB6600%2BMotor%2BDriver%2BController%2B2%2BPhase%2B9-40VDC%2B4A%2Bfor%2BNEMA%2B17%2C%2B23%2C%2B24%2BStepper%2BMotor&amp;sprefix=oukeda%2Btb6600%2Bmotor%2Bdriver%2Bcontroller%2B2%2Bphase%2B9-40vdc%2B4a%2Bfor%2Bnema%2B17%2C%2B23%2C%2B24%2Bstepper%2Bmotor%2Caps%2C133&amp;th=1&amp;dib_tag=se&amp;dib=eyJ2IjoiMSJ9.j6WVH54tL3VYMUt0xymzpgXwBJmAWABPoewlWORP4qa8JE8vR-st_McuHBO_uzvJ6fXiNlT1BdlsBta4pnS6LWmF_qkViyptu_tEMlqwtdRXT168dnwg1Buv2XjViF3BSbAbjlCt8eARY0dYNut2zUscLIyayzDDpOlJSOwjdaDSFJNOyXDyDt03J-1anxIBcqeA7CwgRD5lsNpy_a49UgmwGHm7ORQYcb0eCBRy4L8.U6SJjpdVWUAPPkJ_ogQH0weqXQjtFME9o8GBFm7bdH0&amp;qid=1795037616&amp;sr=8-1&amp;channelId=500&amp;ref_=sr_1_1&amp;plpRedirect=mhFallback">Amazon</a>
-                            </td>
-                            <td class="s3">$9.99</td>
-                            <td class="s3">1</td>
-                            <td class="s3">$9.99</td>
-                        </tr>
-                        <tr>
-                            <td class="s1">IR Beam Sensor</td>
-                            <td class="s1">Infrared Line Break Sensor</td>
-                            <td class="s2"><a target="_blank"
-                                    href="https://www.digikey.com/en/products/detail/dfrobot/SEN0503/15283061?gclsrc=aw.ds&amp;gad_source=1&amp;gad_campaignid=20232005509&amp;gbraid=0AAAAADrbLlj9NkfAU4rkRmCJIJWa5dL8u&amp;gclid=Cj0KCQiAtvXXBhC2ARIsAJc8SUSw_fQO-c0fCe36d4Dz3u4PEOhLJd9rVN-7ll3w9LnZOls-y4_DPUgaAntwEALw_wcB">DigiKey</a>
-                            </td>
-                            <td class="s3">$4.50</td>
-                            <td class="s3">1</td>
-                            <td class="s3">$4.50</td>
-                        </tr>
-                        <tr>
-                            <td class="s1">Power Supply</td>
-                            <td class="s1">Central Wall Power Supply</td>
-                            <td class="s2"><a target="_blank"
-                                    href="https://www.amazon.com/gp/aw/d/B0DJQG2JX3?pd_rd_plhdr=t&amp;hsa_cr_id=0&amp;qid=1795200950&amp;sr=1-1-fec03104-6f11-4242-8f79-15fae2896f66&amp;i=industrial&amp;aref=ld2MLMMxFB&amp;_encoding=UTF8&amp;ref_=sbx_s_sparkle_sbtcd_asin_0_title&amp;pd_rd_w=4YYWn&amp;content-id=amzn1.sym.22e060df-ce87-467b-805a-61b8bd37fbe9%3Aamzn1.sym.22e060df-ce87-467b-805a-61b8bd37fbe9&amp;pf_rd_p=22e060df-ce87-467b-805a-61b8bd37fbe9&amp;pf_rd_r=Y65C7S2XZ1DN5R5C150K&amp;pd_rd_wg=K7lrd&amp;pd_rd_r=c9091bfb-7829-4d9a-9a0e-4cfc2488a108&amp;th=1">Amazon</a>
-                            </td>
-                            <td class="s3">$27.19</td>
-                            <td class="s3">1</td>
-                            <td class="s3">$27.19</td>
-                        </tr>
-                        <tr>
-                            <td class="s1">Support Screws</td>
-                            <td class="s1">2Pcs 8mm x 60cm Screws </td>
-                            <td class="s2"><a target="_blank"
-                                    href="https://www.amazon.com/dp/B087G5HKXH?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_1">Amazon</a>
-                            </td>
-                            <td class="s3">$24.38</td>
-                            <td class="s3">2</td>
-                            <td class="s3">$48.76</td>
-                        </tr>
-                        <tr>
-                            <td class="s1">Roller Ball bearings </td>
-                            <td class="s1">10Pcs 8mm Roller Ball Bearings for Lead Screws</td>
-                            <td class="s2"><a target="_blank"
-                                    href="https://www.amazon.com/VORTRACK-608RS-Ball-Bearings-Pack/dp/B0GX6ZNYD8?pd_rd_w=vi3Ts&amp;content-id=amzn1.sym.7283fad1-8a06-4320-a96a-da65ebe3ebb6&amp;pf_rd_p=7283fad1-8a06-4320-a96a-da65ebe3ebb6&amp;pf_rd_r=Q90Y80MVRMG9R2E6SVYT&amp;pd_rd_wg=3oMzi&amp;pd_rd_r=90aa4331-03be-47ab-a2c4-6f838abee6a5&amp;pd_rd_i=B0GX6ZNYD8&amp;psc=1&amp;ref_=pd_basp_d_rpt_ba_s_0_1_i">Amazon</a>
-                            </td>
-                            <td class="s3">$6.36</td>
-                            <td class="s3">1</td>
-                            <td class="s3">$6.36</td>
-                        </tr>
-                        <tr>
-                            <td class="s1">Conveyer Belt</td>
-                            <td class="s1">Rubber Sheet 1/16" Thick x 8" Wide x 10' Long</td>
-                            <td class="s2"><a target="_blank"
-                                    href="https://www.amazon.com/Rubber-Sheet-Warehouse-Neoprene-All-Purpose/dp/B016C5FJ34?pd_rd_w=03NJp&amp;content-id=amzn1.sym.067cfcd5-045b-45a5-8758-4a4c89764364&amp;pf_rd_p=067cfcd5-045b-45a5-8758-4a4c89764364&amp;pf_rd_r=DNH0QSRGD02VW0PRY0AX&amp;pd_rd_wg=G45QO&amp;pd_rd_r=852cb2c3-1118-43f0-9094-ab1a353ba8fc&amp;pd_rd_i=B016C5FJ34&amp;psc=1&amp;ref_=pd_bap_d_grid_rp_cxp_0_8_cp_t">Amazon</a>
-                            </td>
-                            <td class="s3">$21.68</td>
-                            <td class="s3">1</td>
-                            <td class="s3">$21.68</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="value">2.5&times;1.3&times;2.5 ft</div>
+                        <div class="label">Final Footprint (Goal: &le; 3&times;3&times;3 ft)</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="value">2 Stations</div>
+                        <div class="label">Frosting Extrusion + Sprinkles</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="value">~10 Cupcakes</div>
+                        <div class="label">Frosting Capacity Before Refill</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="value">$481.99</div>
+                        <div class="label">BOM Grand Total ($278.23 + $203.76)</div>
+                    </div>
+                </div>
             </div>
-        </body>
 
-        <p><strong>Total Cost: $283.86</strong></p>
-
-    </section>
-
-    <hr>
-
-    <section id="data-energy-flow">
-        <h2>Data and Energy Flow</h2>
-
-        <h3>Data and Energy Flow Diagram</h3>
-        <img src="media/blue-ghost.png" alt="Data and Energy Flow Diagram">
-
-        <h3>Explanation</h3>
-        <p>
-            The Blue Ghost scared away your energy flow diagram. You will have to put one in if you use this template.
-        </p>
-    </section>
-
-
-    <hr>
-
-    <section id="software">
-        <h2>Evolution of the Code</h2>
-
-        <ol>
-            <li>
-                <strong>Initial Logic:</strong>
-                <ul>
-                    <li>Ghost moves toward player.</li>
-                    <li>Ghost runs from player powered up by a power pellet.</li>
-                </ul>
-            </li>
-            <li>
-                <strong>Second Iteration:</strong>
-                <ul>
-                    <li>Ghost hides when it is not "it".</li>
-                    <li>Ghost seeks when it is "it".</li>
-                </ul>
-            </li>
-            <li>
-                <strong>Final Iteration:</strong>
-                <ul>
-                    <li>Ghost opens arms and waits.</li>
-                    <li>When player approaches ghost, they hug and become friends.</li>
-                </ul>
-            </li>
-        </ol>
-
-        <h3>Final Code Design Elements</h3>
-        <br />
-        <p><strong>Code Repository:</strong> <a href="https://github.com/olincollege/Frosting_Factory_Code">GitHub
-                Repo</a></p>
-        <br />
-    </section>
-
-    <section id="electrical">
-        <h3>Circuit Design</h3>
-        <h4>Circuit Design Diagram</h4>
-        <p>The circuit has been eated by a ghost.</p>
-        <div class="image-container">
-            <img src="media/red-ghost.png" alt="box">
-        </div>
-
-    </section>
-
-    <hr>
-
-    <section id="mechanical">
-        <h2>Mechanical Aspects</h2>
-
-        <article id="ghost-box">
-            <h3>Box</h3>
-            <p><strong>Design Concepts:</strong></p>
-            <div class="image-container">
-                <img src="media/pink-ghost.png" alt="box">
+            <div class="card">
+                <h2>Team</h2>
+                <div class="team-grid">
+                    <div class="member-card">
+                        <div class="name">Dionysus Lively</div>
+                        <div class="role">PM and Electrical Lead</div>
+                    </div>
+                    <div class="member-card">
+                        <div class="name">Allie Vu</div>
+                        <div class="role">Mechanical Lead</div>
+                    </div>
+                    <div class="member-card">
+                        <div class="name">Douglas Sanchez</div>
+                        <div class="role">Mechanical Lead</div>
+                    </div>
+                    <div class="member-card">
+                        <div class="name">Zen Mir-Scaer</div>
+                        <div class="role">Mechanical Lead</div>
+                    </div>
+                    <div class="member-card">
+                        <div class="name">Benjamin Solomon</div>
+                        <div class="role">Software Lead</div>
+                    </div>
+                </div>
             </div>
-        </article>
 
-    </section>
+            <div class="card">
+                <h2>Demonstration &amp; Physical Photos</h2>
+                <p>Watch the full project demonstration video or browse the physical build photos below:</p>
+                <a class="link-btn"
+                    href="https://drive.google.com/file/d/13Lq4Nayp6IIT46CFiSW5K9xyJUEXcsWr/view?usp=sharing"
+                    target="_blank" rel="noopener noreferrer">
+                    Watch Demo Video (Google Drive)
+                </a>
 
-    <section id="integrated-architecture">
-        <h2>Integrated System Architecture</h2>
-        <h4>Integrated Eletrical and Mechanical Diagram:</h4>
-        <img src="media/Full_System_Diagram.jpg" alt="Integrated System Architecture">
+                <div class="media-grid">
+                    <div class="photo-card">
+                        <img src="Images/close_up_real.png"
+                            alt="Close-up of froster barrel, threaded lead screws, sprinkle cap, and pink sprinkle-painted wall" />
+                        <div class="photo-caption">
+                            <strong>Froster &amp; Panel Close-Up</strong>
+                            <span>Froster barrel, vertical lead screws, sprinkle cap &amp; painted panel</span>
+                        </div>
+                    </div>
+                    <div class="photo-card">
+                        <img src="Images/side_real.png"
+                            alt="Top deck with microstep driver, stepper motor, timing belt, and lead screws below" />
+                        <div class="photo-caption">
+                            <strong>Top Pulley &amp; Driver Assembly</strong>
+                            <span>Microstep driver, stepper motor, timing belt &amp; lead screws</span>
+                        </div>
+                    </div>
+                    <div class="photo-card">
+                        <img src="Images/front_real.png"
+                            alt="Upper enclosure with top motor belt assembly, vertical screws, and lab ceiling" />
+                        <div class="photo-caption">
+                            <strong>Upper Frame &amp; Carriage</strong>
+                            <span>Top belt assembly, lead screws &amp; pink enclosure</span>
+                        </div>
+                    </div>
+                    <div class="photo-card">
+                        <img src="images/back_elec.png"
+                            alt="Top edge of pink housing with wires and overhead retractable power cord reel" />
+                        <div class="photo-caption">
+                            <strong>Top Wiring &amp; Lab Setup</strong>
+                            <span>Top edge wiring and overhead cord reel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    </section>
+        <!-- TAB 2: DESIGN & CAD -->
+        <section id="design" class="tab-panel" role="tabpanel">
+            <div class="card">
+                <h2>Design Process &amp; Pivots</h2>
+                <p>
+                    Our initial design concept had a stepper motor-driven, wheel supported conveyor belt and featured
+                    three stations: frosting, sprinkles, and candle insertion. We planned on making the decorating
+                    stations successively, so the previous mechanisms would be fully working if we ran out of time to
+                    implement anything. This proved valuable when we had to forgo the candle insertion.
+                </p>
+                <ul class="clean-list">
+                    <li><strong>Frosting Mechanism Pivots:</strong> The main frosting mechanism design was pivoted three
+                        major times. In our ideation system diagram, the vertical motion of the whole system was driven
+                        by a rack and pinion, utilizing a roller across a piping bag to extrude frosting. We pivoted
+                        away from that design quickly, in hopes that we could have the extrusion rotate, imitating the
+                        industrial machines that frost mass-produced cupcakes (lowering syringes, extruding frosting,
+                        rotating, and raising up). We purchased a cake decorating syringe with the plan of decoupling
+                        lowering, spinning while extruding, and raising up, before removing rotation in our final pivot
+                        due to constraints in constraining linear motion while allowing complete rotation.</li>
+                    <li><strong>Conveyor Belt Pivot:</strong> Driven by a DC motor with two crowned rollers tensioning a
+                        rubber belt and inserts for stability instead of multiple wheels along the length driven by a
+                        stepper motor, helping avoid knocking cupcakes over on an uneven surface and cutting costs with
+                        shop stock and 3D-printed parts.</li>
+                    <li><strong>Sprinkle Mechanism:</strong> Added after, opting for multiple inversions of a semi-open
+                        container instead of a fully gravity-fed design opening and closing a door to release sprinkles.
+                    </li>
+                </ul>
+            </div>
 
-    <hr>
+            <div class="card">
+                <h2>Mechanical Design Decisions &amp; CAD</h2>
+                <p>
+                    The NEMA 17 stepper motor turns a pulley which drives a belt connected to pulleys at the top of each
+                    of the 4 lead screws which are all at the same height to ensure they all stay timed together. The
+                    screws are secured to wooden plates which secure the frosting barrel and stabilize the whole
+                    subsystem. We made a connector for the nut on the middle lead screw and the froster which actuated
+                    the frosting by a bigger stepper motor that was secured into the top plate. We moved the lead screw
+                    to not be in line with the plunger so that it could be removable, allowing us to refill the barrel
+                    when frosting runs out, which we calculated to be after approximately 10 cupcakes.
+                </p>
+                <p style="margin-top: 0.75rem;">
+                    For the sprinkle system, we laser-cut a mounting platform which is secured into the back wall via L
+                    brackets. A container of sprinkles is secured onto a servo horn, and the VS-5 Servo sits on the
+                    platform, secured in 3D-printed housing. The conveyor is driven by a gear motor which connects to a
+                    roller on one side of the conveyor. The roller spins and drives the belt, which turns a second
+                    roller on the opposite side. The rollers have shafts going through their centers, which are secured
+                    to wood panels on the conveyor subsystem housing with ball bearings so they are able to spin. Those
+                    wood panels are also adjustable for us to be able to secure it at a well tensioned position. We also
+                    created some electrical housing in the back of the main structure with mounting for the arduino,
+                    motor driver, and gear motor used for the conveyer, and added holes in the back wall for wires to
+                    feed through.
+                </p>
 
-    <section id="prototype">
-        <h2>Prototype</h2>
+                <h3>CAD Models</h3>
+                <div class="media-grid">
+                    <div class="photo-card cad-card">
+                        <img src="images\iso_cad.png" alt="Isometric CAD view of the full Frosting Factory assembly" />
+                        <div class="photo-caption">
+                            <strong>Isometric View of Whole Project</strong>
+                        </div>
+                    </div>
+                    <div class="photo-card cad-card">
+                        <img src="Images/froster_cad.png"
+                            alt="CAD model of the froster mechanism with four lead screws, pulleys, stepper motor, and barrel" />
+                        <div class="photo-caption">
+                            <strong>Froster Mechanism CAD</strong>
+                        </div>
+                    </div>
+                    <div class="photo-card cad-card">
+                        <img src="Images/sprinkler_cad.png"
+                            alt="CAD model of the sprinkler servo mechanism, housing, and support brackets" />
+                        <div class="photo-caption">
+                            <strong>Sprinkler Servo Mechanism CAD</strong>
+                        </div>
+                    </div>
+                    <div class="photo-card cad-card">
+                        <img src="Images/conveyor_belt_cad.png"
+                            alt="CAD model of the conveyor belt frame, rollers, belt, and gear motor" />
+                        <div class="photo-caption">
+                            <strong>Conveyor Belt CAD</strong>
+                        </div>
+                    </div>
+                    <div class="photo-card cad-card">
+                        <img src="Images/back_cad.png"
+                            alt="CAD model of the rear housing for the Arduino and gear motor" />
+                        <div class="photo-caption">
+                            <strong>Arduino &amp; Gear Motor Housing CAD</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Integrated System Architecture Diagram</h3>
+                <div class="diagram-box">
+                    <img src="images\system_architecture.png"
+                        alt="Frosting Factory system architecture showing 24V power supply, buck converters, Arduino Mega, stepper drivers, motors, beam break sensor, sprinkle servo, and mechanical actions" />
+                    <div class="photo-caption">
+                        <strong>System Architecture</strong>
+                        <span>Power distribution, PWM/digital control signals, and mechanical motion across conveyor,
+                            froster, and sprinkler subsystems.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <h2>Electrical Design &amp; Architecture</h2>
+                <p>
+                    All electrical components of the Frosting Factory run off of a 24V 20A wall power supply and
+                    interact with mechanical components. Once plugged in, the central Arduino Mega, Nema 17 stepper
+                    motor, and gear motor receive power from the appropriate buck regulators, with both stepper motors
+                    and the gear motor controlled by motor drivers using PWM signals wired directly to the Arduino.
+                </p>
+                <p style="margin-top: 0.75rem;">
+                    The beam break sensor, button, and sprinkles servo are powered directly off the Arduino due to low
+                    voltage and power demand, alongside a breadboard to read the button output and provide ground and 5V
+                    references for PWM and digital communication. The Nema 17 and Nema 23 stepper drivers run off 24V
+                    directly from the wall power supply, while the Arduino and gear motor take power from 5V and 12V
+                    step-down buck regulators respectively. Gear motor and button terminals are soldered, stepper motor
+                    drivers and power supply use screw terminals, other connections use jumper wires, and all components
+                    share a common ground for clearer signal transmission.
+                </p>
+                <p style="margin-top: 0.75rem;">
+                    A simple button circuit routes 5V through a 100-Ohm resistor to ground when closed, reading 5V/HIGH
+                    when closed and 0/GND when open to initiate a software pause/resume rather than a true emergency
+                    stop.
+                </p>
+            </div>
 
-        <p>
-            It all came together.
-        </p>
+            <div class="card">
+                <h2>Software Design &amp; Repository</h2>
+                <p>We programmed the software for the Frosting Factory in C++ and flashed it to the Arduino Mega 2560.
+                    The purpose of the code is to integrate and coordinate the various electrical and mechanical
+                    components, specifically the two separate stepper motors, the DC gear motor, the IR Beam-Breaker
+                    Sensor, the servo motor and the push button. The program is designed to automate the frosting
+                    process of the cupcake using different states similar to a single thread architecture commonly
+                    implemented in Ros. The states normally flow into the next as described below and allow for simple
+                    testing of individual components as well as a straightforward flow for our program. We have also
+                    included electrical command code snippets implemented in each state for reference.</p>
+                <a class="link-btn" href="https://github.com/olincollege/Frosting_Factory_Code" target="_blank"
+                    rel="noopener noreferrer">
+                    View Full Code on GitHub
+                </a>
 
-        <h3>Key Features</h3>
+                <h3>1. Start Button &amp; Conveyor Loop</h3>
+                <p>The DC Gear Motor spins a conveyer continuously until the beam-breaking sensor detects a cupcake.
+                </p>
+                <pre><code>buttonState = digitalRead(buttonPin);
+if (buttonState == HIGH) {
+  conveyerBreaker();
+}
 
-        <h3>Prototype Gallery</h3>
-        <div class="image-container">
-            <img src="media/ghosts.png" alt="prototype">
-        </div>
+if (sensorState == HIGH) {
+  digitalWrite(RPWM, HIGH);
+  digitalWrite(LPWM, LOW);
+}</code></pre>
 
-    </section>
+                <h3>2. Stop Belt &amp; Lower Froster (NEMA 17)</h3>
+                <p>Once the cupcake is detected, the conveyer belt stops and the smaller NEMA 17 Stepper motor lowers
+                    the linear carriage housing the syringe to the top of the cupcake.
+                </p>
+                <pre><code>else if (sensorState == LOW) {
+  digitalWrite(RPWM, LOW);
+  digitalWrite(LPWM, LOW);
+  lilStep();
+}
 
+void lilStep() {
+  digitalWrite(dir17Pin, HIGH);
+  delayMicroseconds(10);
+  for (long i = 0; i &lt; (long)littleRotations * littleSteps; i++) {
+    digitalWrite(step17Pin, HIGH);
+    delayMicroseconds(250);
+    digitalWrite(step17Pin, LOW);
+    delayMicroseconds(250);
+  }
+  delay(500);
+}</code></pre>
 
+                <h3>3. Extrude Frosting (NEMA 23) &amp; Raise Froster (NEMA 17)</h3>
+                <p>Then, the bigger NEMA 23 Stepper Motor, rotates the lead screw to push out the frosting, rotating
+                    roughly four revolutions to dispense the necessary amount of frosting for one cupcake.
+                </p>
+                <pre><code>spinningDown = true;
+digitalWrite(dir23Pin, HIGH); // HIGH means DOWN, LOW means UP
+delayMicroseconds(10);
+if (spinningDown) {
+  for (long i = 0; i &lt; (long)down * bigSteps; i++) {
+    digitalWrite(step23Pin, HIGH);
+    delayMicroseconds(250);
+    digitalWrite(step23Pin, LOW);
+    delayMicroseconds(250);
+  }
+}
+spinningDown = false;
+
+// Raise carriage back up after frosting
+digitalWrite(dir17Pin, LOW);
+delayMicroseconds(10);
+for (long i = 0; i &lt; (long)littleRotations * littleSteps; i++) {
+  digitalWrite(step17Pin, HIGH);
+  delayMicroseconds(250);
+  digitalWrite(step17Pin, LOW);
+  delayMicroseconds(250);
+}
+delay(500);
+NOFC++;</code></pre>
+
+                <h3>4. Line Break Clear, Sprinkle Shakes &amp; Refill Reset</h3>
+                <p>After the cupcake is frosted, the conveyor belt continues but is constantly looking to see if the
+                    beam breaker system is broken or not. If the beam breakers see each other, then the cupcake
+                    successfully continues its path on the conveyer belt and so it can go back to the start of the
+                    program. If the beam breakers do not register each other, the cupcake is considered to have remained
+                    under the froster and the belt keeps moving. Importantly the conveyer belt does not start frosting
+                    until the beam breaker first connects to confirm that the cupcake moves out of the way. Once the
+                    beam registers, the process may start from the top.
+
+                </p>
+                <p>Additionally, after 0.9 seconds of the cupcake moving after being frosted, the belt stops to dispense
+                    sprinkles by moving the sprinkler servo position back between 0-90 degrees three times. Once
+                    sprinkled the process restarts once more.
+                    After 10 cupcakes are frosted, the plunger resets to allow the frosting to be refilled. The factory
+                    continues once the button is pressed.
+                </p>
+                <p>Finally, at any time the system may be paused using the same initial pushbutton as an emergency
+                    stop. Continuing exactly where the Factory left off once the button is pressed once more; in the
+                    case of refilling the factory restarts as normal without manually stopping the system once more.
+                </p>
+                <pre><code>Serial.println("Conveyer is Going");
+digitalWrite(RPWM, HIGH);
+digitalWrite(LPWM, LOW);
+while (digitalRead(sensorPin) == LOW) {
+  delay(10);
+  Serial.println("Cupcake is still there...");
+}
+Serial.println("Cupcake Cleared Line Breaker");
+
+// Sprinkle servo shakes
+for (int i = 0; i &lt; SPRINKLE_SHAKES; i++) {
+  sprinkleServo.write(SERVO_POUR_ANGLE);
+  smartDelay(SPRINKLE_HOLD_MS);
+  if (startedInAuto &amp;&amp; !autoMode) break;
+  sprinkleServo.write(SERVO_REST_ANGLE);
+  smartDelay(SPRINKLE_HOLD_MS);
+  if (startedInAuto &amp;&amp; !autoMode) break;
+}
+
+// Plunger reset after 10 cupcakes
+Serial.println(F("Raising frosting plunger (NEMA 23 reverse)..."));
+long steps = (long)(BIG_STEPS_PER_REV * CUPCAKES_BEFORE_REFILL);
+moveStepper(DIR_23_PIN, STEP_23_PIN, LOW, steps, STEP_DELAY_23_US);
+smartDelay(300);</code></pre>
+            </div>
+        </section>
+
+        <!-- TAB 4: BOM & END OF LIFE -->
+        <section id="bom" class="tab-panel" role="tabpanel">
+            <div class="card">
+                <h2>Bill of Materials (BOM)</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>Description</th>
+                                <th>Link</th>
+                                <th>Unit Cost</th>
+                                <th>Qty</th>
+                                <th>Total Cost</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Roller Ball Bearings</td>
+                                <td>10Pcs 1/2" Roller Ball Bearings for Conveyor Belt</td>
+                                <td>Amazon</td>
+                                <td>$6.99</td>
+                                <td>1</td>
+                                <td>$6.99</td>
+                            </tr>
+                            <tr>
+                                <td>Lead Screw</td>
+                                <td>8mm x 25cm Lead Screw</td>
+                                <td>Servo City</td>
+                                <td>$8.99</td>
+                                <td>1</td>
+                                <td>$8.99</td>
+                            </tr>
+                            <tr>
+                                <td>Coupler</td>
+                                <td>Coupler for 8mm Lead Screw</td>
+                                <td>Servo City</td>
+                                <td>$4.99</td>
+                                <td>1</td>
+                                <td>$4.99</td>
+                            </tr>
+                            <tr>
+                                <td>Large Stepper Motor</td>
+                                <td>Nema 23 Stepper Motor for Frosting Extrusion</td>
+                                <td>Amazon</td>
+                                <td>$27.99</td>
+                                <td>1</td>
+                                <td>$27.99</td>
+                            </tr>
+                            <tr>
+                                <td>Lead Screw Nut</td>
+                                <td>Screw Nut for 8mm Thread</td>
+                                <td>GoBilda</td>
+                                <td>$9.99</td>
+                                <td>1</td>
+                                <td>$9.99</td>
+                            </tr>
+                            <tr>
+                                <td>Aluminum Shafts</td>
+                                <td>1/2in x 2ft Conveyor Shafts for Movement</td>
+                                <td>McMaster</td>
+                                <td>$5.77</td>
+                                <td>1</td>
+                                <td>$5.77</td>
+                            </tr>
+                            <tr>
+                                <td>Timing Belt</td>
+                                <td>Timing Belt for Lead Screws</td>
+                                <td>Amazon</td>
+                                <td>$8.39</td>
+                                <td>1</td>
+                                <td>$8.39</td>
+                            </tr>
+                            <tr>
+                                <td>Cupcake Froster</td>
+                                <td>11.2" Froster</td>
+                                <td>Amazon</td>
+                                <td>$16.55</td>
+                                <td>1</td>
+                                <td>$16.55</td>
+                            </tr>
+                            <tr>
+                                <td>Brass Lead Screw Nuts</td>
+                                <td>6Pcs 8mm Lead Screw Nuts to Connect Plates</td>
+                                <td>Amazon</td>
+                                <td>$9.99</td>
+                                <td>1</td>
+                                <td>$9.99</td>
+                            </tr>
+                            <tr>
+                                <td>24-5v Buck</td>
+                                <td>Buck Regulator to 5v for Arduino</td>
+                                <td>Amazon</td>
+                                <td>$5.99</td>
+                                <td>1</td>
+                                <td>$5.99</td>
+                            </tr>
+                            <tr>
+                                <td>24-2v Buck</td>
+                                <td>Buck Regulator to 12v for Arduino</td>
+                                <td>Amazon</td>
+                                <td>$14.78</td>
+                                <td>1</td>
+                                <td>$14.78</td>
+                            </tr>
+                            <tr>
+                                <td>DC Motor Driver</td>
+                                <td>DC Motor Driver for Gear Motor</td>
+                                <td>Amazon</td>
+                                <td>$9.99</td>
+                                <td>1</td>
+                                <td>$9.99</td>
+                            </tr>
+                            <tr>
+                                <td>Stepper Motor Driver</td>
+                                <td>Stepper Motor Driver for Nema 17 and 23</td>
+                                <td>Amazon</td>
+                                <td>$9.99</td>
+                                <td>2</td>
+                                <td>$19.98</td>
+                            </tr>
+                            <tr>
+                                <td>IR Beam Sensor</td>
+                                <td>Infrared Line Break Sensor</td>
+                                <td>DigiKey</td>
+                                <td>$4.50</td>
+                                <td>1</td>
+                                <td>$4.50</td>
+                            </tr>
+                            <tr>
+                                <td>Power Supply</td>
+                                <td>Central Wall Power Supply</td>
+                                <td>Amazon</td>
+                                <td>$27.19</td>
+                                <td>1</td>
+                                <td>$27.19</td>
+                            </tr>
+                            <tr>
+                                <td>Support Screws</td>
+                                <td>8mm x 60cm Screws</td>
+                                <td>Amazon</td>
+                                <td>$24.38</td>
+                                <td>2</td>
+                                <td>$48.76</td>
+                            </tr>
+                            <tr>
+                                <td>Roller Ball Bearings</td>
+                                <td>8mm Ball Bearings for Lead Screws</td>
+                                <td>Amazon</td>
+                                <td>$6.36</td>
+                                <td>1</td>
+                                <td>$6.36</td>
+                            </tr>
+                            <tr>
+                                <td>Conveyor Belt</td>
+                                <td>Rubber Sheet 1/16" Thick x 8" Wide x 10' Long</td>
+                                <td>Amazon</td>
+                                <td>$21.68</td>
+                                <td>1</td>
+                                <td>$21.68</td>
+                            </tr>
+                            <tr>
+                                <td>Red Button</td>
+                                <td>Central and E-Stop Button</td>
+                                <td>Amazon</td>
+                                <td>$11.99</td>
+                                <td>1</td>
+                                <td>$11.99</td>
+                            </tr>
+                            <tr>
+                                <td>Cupcakes</td>
+                                <td>Hafl Dozen Bare Cupcakes for Decoration</td>
+                                <td>Market Basket</td>
+                                <td>$2.89</td>
+                                <td>1</td>
+                                <td>$2.89</td>
+                            </tr>
+                            <tr>
+                                <td>8oz. of Frosting</td>
+                                <td>Frosting for Decoration</td>
+                                <td>Market Basket</td>
+                                <td>$3.29</td>
+                                <td>1</td>
+                                <td>$3.29</td>
+                            </tr>
+                            <tr>
+                                <td>Sprinkles</td>
+                                <td>Sprinkles and Container for Decoration</td>
+                                <td>Free or Stocked by Olin / Amazon</td>
+                                <td>$1.18</td>
+                                <td>1</td>
+                                <td>$1.18</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td colspan="5">BOM Total A</td>
+                                <td>$$278.23</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td colspan="5">Free or School Provided Components</td>
+
+                            </tr>
+                            <tr>
+                                <td>Wood Sheet 1</td>
+                                <td>3/8" x 4' x 8' Sheet for Main Housing</td>
+                                <td>Lowes</td>
+                                <td>$16.43</td>
+                                <td>1</td>
+                                <td>$16.43</td>
+                            </tr>
+                            <tr>
+                                <td>Wood Sheet 2</td>
+                                <td>1/4" x 42" x 4' Sheet for Laser Cutting</td>
+                                <td>Home Depot</td>
+                                <td>$16.43</td>
+                                <td>1</td>
+                                <td>$16.43</td>
+                            </tr>
+                            <tr>
+                                <td>Screws</td>
+                                <td>3/4" Long Screws</td>
+                                <td>Amazon</td>
+                                <td>$6.29</td>
+                                <td>1</td>
+                                <td>$6.29</td>
+                            </tr>
+                            <tr>
+                                <td>Washers</td>
+                                <td>Washer for Machine Screws</td>
+                                <td>Amazon</td>
+                                <td>$8.07</td>
+                                <td>1</td>
+                                <td>$8.07</td>
+                            </tr>
+                            <tr>
+                                <td>Machine Screws</td>
+                                <td>1/8" Machine Screws</td>
+                                <td>Amazon</td>
+                                <td>$5.59</td>
+                                <td>1</td>
+                                <td>$5.59</td>
+                            </tr>
+                            <tr>
+                                <td>Wood Glue</td>
+                                <td>Connecting Wood Pieces</td>
+                                <td>Amazon</td>
+                                <td>$4.37</td>
+                                <td>1</td>
+                                <td>$4.37</td>
+                            </tr>
+                            <tr>
+                                <td>Super Glue</td>
+                                <td>Glue to Secure Ball Bearings</td>
+                                <td>Amazon</td>
+                                <td>$2.98</td>
+                                <td>1</td>
+                                <td>$2.98</td>
+                            </tr>
+                            <tr>
+                                <td>L Brackets</td>
+                                <td>Brackets for Securing Wood</td>
+                                <td>Amazon</td>
+                                <td>$6.89</td>
+                                <td>1</td>
+                                <td>$6.89</td>
+                            </tr>
+                            <tr>
+                                <td>Spray Paint</td>
+                                <td>Decorative Paint</td>
+                                <td>Amazon</td>
+                                <td>$4.48</td>
+                                <td>2</td>
+                                <td>$8.96</td>
+                            </tr>
+                            <tr>
+                                <td>Gear motor</td>
+                                <td>Motor to Run Conveyor Belt</td>
+                                <td>Amazon</td>
+                                <td>$13.99</td>
+                                <td>1</td>
+                                <td>$13.99</td>
+                            </tr>
+                            <tr>
+                                <td>Servo</td>
+                                <td>Small Servo to Turn Sprinkles</td>
+                                <td>Amazon</td>
+                                <td>$6.49</td>
+                                <td>1</td>
+                                <td>$6.49</td>
+                            </tr>
+                            <tr>
+                                <td>Arduino Mega</td>
+                                <td>Central Orchestrator</td>
+                                <td>Amazon</td>
+                                <td>$49.99</td>
+                                <td>1</td>
+                                <td>$49.99</td>
+                            </tr>
+                            <tr>
+                                <td>Jumper Cables</td>
+                                <td>Arduino-Electronic Connectors</td>
+                                <td>Amazon</td>
+                                <td>$6.98</td>
+                                <td>1</td>
+                                <td>$6.98</td>
+                            </tr>
+                            <tr>
+                                <td>Breadboard</td>
+                                <td>Holds Circuits and Routes Voltage References</td>
+                                <td>Amazon</td>
+                                <td>$5.99</td>
+                                <td>1</td>
+                                <td>$5.99</td>
+                            </tr>
+                            <tr>
+                                <td>18 AWG Wire</td>
+                                <td>Arduino Power for Input and Output</td>
+                                <td>Amazon</td>
+                                <td>$13.98</td>
+                                <td>1</td>
+                                <td>$13.98</td>
+                            </tr>
+                            <tr>
+                                <td>14 AWG Wire</td>
+                                <td>Wire for Power Supply Connections</td>
+                                <td>Amazon</td>
+                                <td>$7.99</td>
+                                <td>1</td>
+                                <td>$7.99</td>
+                            </tr>
+                            <tr>
+                                <td>Nema 17 Stepper Motor</td>
+                                <td>Stepper Motor for Top Belt</td>
+                                <td>Amazon</td>
+                                <td>$11.99</td>
+                                <td>1</td>
+                                <td>$11.99</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td colspan="5">BOM Total B</td>
+                                <td>$203.76</td>
+                            </tr>
+                            <tr class="grand-total">
+                                <td colspan="5">Grand Total</td>
+                                <td>$481.99</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>End of Life Plan</h2>
+                <p>
+                    We will be keeping our project for future demonstration for at least 4 months after which we will
+                    disassemble the factory. At that point we will salvage electrical components and dispose of
+                    everything else. We borrowed one servo from the Olin supply and will return it to the E-Proto room
+                    after disassembly. All damaged electronics and wires will be disposed of in e-waste—we expect to
+                    only dispose of wires for electronic components. We avoided painting PLA and the froster to cycle
+                    more components. We also used scrap wood from our wood saw and laser cuts to structurally support
+                    our factory, offsetting higher wood usage in prototyping.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const buttons = document.querySelectorAll(".tab-btn");
+        const panels = document.querySelectorAll(".tab-panel");
+
+        buttons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const targetId = btn.dataset.tab;
+
+                buttons.forEach((b) => {
+                    b.classList.remove("active");
+                    b.setAttribute("aria-selected", "false");
+                });
+                panels.forEach((p) => p.classList.remove("active"));
+
+                btn.classList.add("active");
+                btn.setAttribute("aria-selected", "true");
+                document.getElementById(targetId).classList.add("active");
+            });
+        });
+    </script>
 </body>
 
 </html>
