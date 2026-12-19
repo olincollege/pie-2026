@@ -5,6 +5,9 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>AATV | PIE Fall 2026</title>
 	<meta name="description" content="AATV: PIE Fall 2026 final project. Design process, system diagrams, electrical, mechanical and software design, and full bill of materials.">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="styles.css">
 	<script>document.documentElement.classList.add("js");</script>
 </head>
@@ -15,7 +18,7 @@
 	HOW TO USE THIS TEMPLATE
 	--------------------------------------------------------------------------
 	* Anything with class="ph" is a placeholder prompt. Replace it with your own
-	  writing and remove the "ph" class. The maroon badge in the bottom-right
+	  writing and remove the "ph" class. The black badge in the bottom-right
 	  corner counts how many are left.
 	* Anything with class="media-ph" is an image/video slot. Swap the <div> for
 	  <img src="images/..." alt="..."> or a <video>/<iframe> (examples inline).
@@ -28,7 +31,7 @@
 
 <nav class="nav" aria-label="Sections">
 	<div class="wrap">
-		<a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>AATV</a>
+		<a class="brand" href="#top">AATV · PIE 2026</a>
 		<div class="nav-links">
 			<a href="#overview">Overview</a>
 			<a href="#demo">Demo</a>
@@ -40,27 +43,36 @@
 			<a href="#bom">BOM</a>
 			<a href="#team">Team</a>
 		</div>
+		<!-- Replace href with your code repository -->
+		<a class="btn btn-dark nav-cta" href="#software">Source code</a>
 	</div>
 </nav>
 
 <!-- ============================ HERO ============================ -->
 <header class="hero" id="top">
 	<div class="wrap">
-		<div class="eyebrow">PIE · ENGR2110 · Fall 2026</div>
-		<h1>AATV<span class="accent">.</span></h1>
-		<p class="lede ph">One or two sentences: what is AATV and what does it do? Spell out the acronym here.</p>
-		<div class="hero-actions">
-			<a class="btn btn-primary" href="#demo">See it in action ↓</a>
-			<!-- Replace href with your code repository -->
-			<a class="btn btn-ghost" href="#software">Source code →</a>
-			<a class="btn btn-ghost" href="#bom">Bill of materials</a>
+		<!-- Three photos of the vehicle (4:3 crop set in styles.css) -->
+		<div class="hero-strip">
+			<img src="images/hero-1.jpg" alt="The AATV on the bank of a pond, with its clear hull, tail fins, and tether running to the surface buoy">
+			<img src="images/hero-2.jpg" alt="A team member wades into the pond carrying the AATV while teammates on the bank run it from a laptop and controller">
+			<img src="images/hero-3.jpg" alt="A team member in the water holding the AATV at the surface, tethered to an operator on the bank">
+		</div>
+
+		<h1 class="mega">AATV</h1>
+
+		<div class="hero-foot">
+			<p class="lede">AATV is a remote controlled submarine designed for freshwater. It is controlled with an Xbox controller wired to a laptop, which connects to a Raspberry Pi 3B over Bluetooth.</p>
+			<div class="hero-actions">
+				<a class="btn btn-dark" href="#demo">See it in action</a>
+				<a class="btn btn-light" href="#bom">Bill of materials</a>
+			</div>
 		</div>
 
 		<div class="hero-stats">
-			<div><span class="k">Reimbursed spend</span><span class="v" data-bind="purchased">—</span></div>
+			<div><span class="k">Spent</span><span class="v" data-bind="purchased">—</span></div>
 			<div><span class="k">Replication cost</span><span class="v" data-bind="replication">—</span></div>
 			<div><span class="k">BOM line items</span><span class="v" data-bind="count">—</span></div>
-			<div><span class="k">Team</span><span class="v"><span class="ph">#</span> people</span></div>
+			<div><span class="k">Team</span><span class="v">5 people</span></div>
 		</div>
 	</div>
 </header>
@@ -80,16 +92,16 @@
 
 		<div class="grid-2 reveal">
 			<div class="stack">
-				<p class="ph">High-level summary (1–2 paragraphs). What problem does AATV address? Who or what is it for? What does the finished system do, in plain language a non-engineer can follow?</p>
-				<p class="ph">Where did the idea come from? Anything about the context (pool, lake, research lab, etc.) a reader should know.</p>
+				<p>The AA-TV started out as a project that would combine a remote controlled car, boat, and submarine into a single vehicle. That is where the name comes from: Amphibious All Terrain Vehicle. However, when we started getting the specs and prices for the components we would need for both the boat and car functionality, we decided to downscope into just a submarine, which proved to be a significant task on its own. In its current iteration, it has a thruster in the back for forward movement, four servos that control ascent, descent, and turning, and a controllable bilge pump on the inside to pump water out of the hull.</p>
+				<p>Our idea came from a remote controlled car-boat toy we saw on Amazon that we wanted to replicate. Additionally, there are some underwater robotics initiatives here at Olin, and we knew we would have great access to helpful components and support from professors with knowledge in the field.</p>
 			</div>
 			<div class="card">
 				<h3>Objectives</h3>
 				<ol class="objectives">
-					<li><span class="ph">Objective 1 (e.g., a measurable target you set at the start)</span></li>
-					<li><span class="ph">Objective 2</span></li>
-					<li><span class="ph">Objective 3</span></li>
-					<li><span class="ph">Stretch goal, and whether you reached it</span></li>
+					<li><span>Create a vehicle that can be wirelessly controlled</span></li>
+					<li><span>The vehicle must be able to submerge and resurface in the water</span></li>
+					<li><span>The electronics of this vehicle must be able to survive multiple submersions and resurfaces of the vehicle</span></li>
+					<li><span>The vehicle must be able to travel a significant distance underwater relative to its length</span></li>
 				</ol>
 			</div>
 		</div>
@@ -97,7 +109,7 @@
 </section>
 
 <!-- ============================ 02 DEMO ============================ -->
-<section class="block dark" id="demo">
+<section class="block maroon" id="demo">
 	<div class="wrap">
 		<div class="section-head reveal">
 			<div class="section-num">02</div>
@@ -108,40 +120,34 @@
 		</div>
 
 		<figure class="reveal">
-			<!--
-				YouTube:  <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="AATV demo" allowfullscreen></iframe>
-				Local:    <video src="images/demo.mp4" controls playsinline poster="images/demo-poster.jpg"></video>
-			-->
-			<div class="media-ph wide">
-				<div><strong>Hero video: final system running</strong>Swap for an &lt;iframe&gt; or &lt;video&gt; (see comment)</div>
-			</div>
-			<figcaption class="ph">Caption: where/when was this filmed, and what is the vehicle doing in this clip?</figcaption>
+			<video src="images/demo.mp4" controls playsinline preload="metadata" poster="images/demo-poster.jpg" aria-label="Pond test of the AATV, tethered to its surface buoy"></video>
+			<figcaption>A pond test of the final vehicle on its tether to the surface buoy. It moves a little under its own power, but not far compared to its length. The zoomed-in shots show that all of the actuators still work.</figcaption>
 		</figure>
 
 		<div class="gallery reveal">
 			<figure>
-				<div class="media-ph"><div><strong>Photo</strong><code>images/final-1.jpg</code></div></div>
-				<figcaption class="ph">Caption</figcaption>
+				<img src="images/final-1.jpg" alt="The AATV on the bank, tethered to the surface buoy at the water's edge, with the operator laptop in the foreground">
+				<figcaption>The full system laid out before a pond test: the vehicle, the tether, and the surface buoy that carries the Raspberry Pi.</figcaption>
 			</figure>
 			<figure>
-				<div class="media-ph"><div><strong>Photo</strong><code>images/final-2.jpg</code></div></div>
-				<figcaption class="ph">Caption</figcaption>
+				<img src="images/final-2.jpg" alt="Team members on the bank preparing to launch, with the buoy in the water, the vehicle at the edge, and a laptop and Xbox controller">
+				<figcaption>Getting ready to launch: the buoy is already floating, and the operator laptop and wired Xbox controller are set up on the bank.</figcaption>
 			</figure>
 			<figure>
-				<div class="media-ph"><div><strong>Photo</strong><code>images/final-3.jpg</code></div></div>
-				<figcaption class="ph">Caption</figcaption>
+				<img src="images/final-3.jpg" alt="A team member assembling the AATV on a workbench, with the drybox, wiring, and bilge pump visible through the clear hull">
+				<figcaption>Final assembly on the bench. The clear hull shows the battery, the wiring harness, and the bilge pump.</figcaption>
 			</figure>
 		</div>
 
 		<div class="subhead">What worked, what didn't</div>
 		<div class="grid-2 reveal">
 			<div class="card">
-				<h3>Demonstrated <span class="tag maroon">Working</span></h3>
-				<p class="ph">List the behaviours you showed working on demo day.</p>
+				<h3>Demonstrated <span class="tag solid">Working</span></h3>
+				<p>Demo day was the same day we completed our river test. During the test, the submarine was able to make partial movement within the water while supported on the bottom, since the balance was not quite right. On the actual table bench during the demo, all of the electronics continued to be functional and the inside of the drybox was completely dry, meaning our waterproofing had worked.</p>
 			</div>
 			<div class="card">
 				<h3>Not yet working <span class="tag outline">Known issues</span></h3>
-				<p class="ph">If anything couldn't be demonstrated, show your last integrated prototype and explain what you suspect the problem is. Delete this card if everything worked.</p>
+				<p>Right before demonstration day, our power bank or Raspberry Pi 3B started malfunctioning, and its wireless functionality had diminished. For this reason we needed to use an ethernet cable from the computer to the buoy, limiting its range. Debris and vegetation also kept getting in the thruster, not allowing it to move efficiently. Finally, the weight distribution made it so that the front pointed up while the rear pointed down, further diminishing movement.</p>
 			</div>
 		</div>
 	</div>
@@ -158,36 +164,34 @@
 			</div>
 		</div>
 
-		<figure class="reveal">
-			<img src="images/system-diagram.png" alt="AATV system diagram showing energy and data flow">
-			<figcaption class="ph">Note that future iterations will include a solenoid valve and a 24 volt stepper</figcaption>
+		<figure class="diagram reveal">
+			<a href="images/system-diagram.png" target="_blank" rel="noopener" title="Open full size">
+				<img src="images/system-diagram.png" alt="AATV system diagram showing energy and data flow">
+			</a>
+			<figcaption>Note that future iterations will include a solenoid valve and a 24 volt stepper.</figcaption>
 		</figure>
 
 		<div class="subhead">Subsystems</div>
 		<div class="grid-3 reveal">
 			<div class="card">
 				<h3>Propulsion &amp; ballast</h3>
-				<p class="ph">What it does, and its interfaces to the other subsystems.</p>
+				<p>Our 12 Volt line controlls the Thruster and the bilge pump. There is a buck converter that converts 12 Volts to approximately 7.5 volts, which powers our servos.</p>
 			</div>
 			<div class="card">
 				<h3>Power</h3>
-				<p class="ph">What it does, and its interfaces to the other subsystems.</p>
+				<p>Our power setup is twofold: One 3S LiPo battery is sealed inside the drybox inside the submarine itself, and one 15W battery pack supplies power to the Raspberry Pi 3B on top of the buoy. We did this separation so we do not have a single power failure point, so we did not have to run another buck/boost and voltage regulator to supply clean power to our main compute board, and so we would not have to run another cable through the tube going from the submarine to the surface to ensure flexibility.</p>
 			</div>
 			<div class="card">
 				<h3>Control &amp; sensing</h3>
-				<p class="ph">What it does, and its interfaces to the other subsystems.</p>
-			</div>
-			<div class="card">
-				<h3>Hull &amp; sealing</h3>
-				<p class="ph">What it does, and its interfaces to the other subsystems.</p>
+				<p>The Raspberry Pi Pico controls all actuators using MOSFETs and PWM. It gets its commands and power from the Raspberry Pi through a 10 ft USB cable. Sensing is a leak sensor and a battery monitor.</p>
 			</div>
 			<div class="card">
 				<h3>Software</h3>
-				<p class="ph">What it does, and its interfaces to the other subsystems.</p>
+				<p>Three small programs pass one line of text along a chain. MicroPython firmware on the Pico checks the line and sets the outputs.</p>
 			</div>
 			<div class="card">
 				<h3>Operator interface</h3>
-				<p class="ph">What it does, and its interfaces to the other subsystems.</p>
+				<p>A wired Xbox Series X controller plugs into the laptop while the left stick drives the thruster. The right stick moves the rudders and elevators. The triggers run the pump and the valve, although the valve is not in the final vehicle. The bumpers arm the vehicle or trigger an emergency ascent. The laptop's terminal shows the Pico's live status line.</p>
 			</div>
 		</div>
 	</div>
@@ -206,28 +210,66 @@
 
 		<div class="timeline reveal">
 			<div class="step card">
-				<div class="meta">SPRINT 1 · <span class="ph">dates</span></div>
+				<div class="meta">SPRINT 1 · Nov 11</div>
 				<h3>Sprint 1</h3>
-				<p class="ph">Goal for the sprint, what you built or tested, what you learned, and what changed as a result.</p>
-				<div class="media-ph wide"><div><strong>Sprint 1 prototype photo</strong><code>images/sprint1.jpg</code></div></div>
+				<p>We designed and fabricated the first version of the rear endcap, and got a large portion of the electronics inside the actual hull.</p>
+				<figure>
+					<a href="images/sprint1.jpg" target="_blank" rel="noopener"><img src="images/sprint1.jpg" alt="The clear hull on its side with the first rear endcap on, and a protoboard and loose wiring pushed inside" loading="lazy"></a>
+					<figcaption>The v1 rear endcap, with the electronics in the hull for the first time.</figcaption>
+				</figure>
 			</div>
 			<div class="step card">
-				<div class="meta">SPRINT 2 · <span class="ph">dates</span></div>
+				<div class="meta">SPRINT 2 · Dec 4</div>
 				<h3>Sprint 2</h3>
-				<p class="ph">Goal, what you built or tested, what you learned, what changed.</p>
-				<div class="media-ph wide"><div><strong>Sprint 2 prototype photo</strong><code>images/sprint2.jpg</code></div></div>
+				<p>We fabricated the mechanical components in parallel with the electronics. We fitted the working parts of the electrical system inside the final drybox before drilling any of the permanent holes.</p>
+				<figure>
+					<a href="images/sprint2.jpg" target="_blank" rel="noopener"><img src="images/sprint2.jpg" alt="The open drybox holding the LiPo battery and wiring, with a terminal block in front" loading="lazy"></a>
+					<figcaption>A test fit of the working electronics in the final drybox, before any holes were drilled.</figcaption>
+				</figure>
 			</div>
 			<div class="step card">
-				<div class="meta">SPRINT 3 · <span class="ph">dates</span></div>
+				<div class="meta">SPRINT 3 · Demo Day</div>
 				<h3>Sprint 3</h3>
-				<p class="ph">Goal, what you built or tested, what you learned, what changed.</p>
-				<div class="media-ph wide"><div><strong>Sprint 3 prototype photo</strong><code>images/sprint3.jpg</code></div></div>
+				<p>We designed and fabricated the final version of the drybox attachment, and fitted the electrical components into the drybox.</p>
+				<figure>
+					<a href="images/sprint3.jpg" target="_blank" rel="noopener"><img src="images/sprint3.jpg" alt="The packed drybox, with its fuse and cable glands, attached to the endcap, with the buoy on the bench behind it" loading="lazy"></a>
+					<figcaption>The final drybox attachment with the electronics inside. The buoy is in the background.</figcaption>
+				</figure>
 			</div>
 			<div class="step card final">
-				<div class="meta">FINAL · <span class="ph">dates</span></div>
+				<div class="meta">FINAL · Dec 17</div>
 				<h3>Final integration</h3>
-				<p class="ph">How the final system came together, and what you'd do next with more time.</p>
+				<p>Overall, we are proud of the work we did this semester. Waterproofing behaved as expected, and outside of fixable problems our submarine functioned as intended. </p>
 			</div>
+		</div>
+
+		<div class="subhead">Build log</div>
+		<!-- In build order. Each photo opens full size. -->
+		<div class="gallery build-log reveal">
+			<figure>
+				<a href="images/build-1.jpg" target="_blank" rel="noopener"><img src="images/build-1.jpg" alt="Power wiring laid out on a bench: a waterproof switch box, an inline fuse holder, a blue battery connector, and a terminal block" loading="lazy"></a>
+				<figcaption><span class="step-n">1</span>The first power harness: the waterproof switch, an inline fuse, the battery connector, and a terminal block.</figcaption>
+			</figure>
+			<figure>
+				<a href="images/build-2.jpg" target="_blank" rel="noopener"><img src="images/build-2.jpg" alt="A Raspberry Pi Pico on a breadboard with jumper wires, resistors, and a transistor in a TO-220 package" loading="lazy"></a>
+				<figcaption><span class="step-n">2</span>The control electronics on a breadboard, built around the Raspberry Pi Pico.</figcaption>
+			</figure>
+			<figure>
+				<a href="images/build-3.jpg" target="_blank" rel="noopener"><img src="images/build-3.jpg" alt="Gloved hands pouring epoxy around a bundle of wires passing through a homemade gland" loading="lazy"></a>
+				<figcaption><span class="step-n">3</span>Our attempt at custom cable glands, potting several wires into one gland with epoxy. We couldn't get a good seal between the wires, so we switched to hot glue.</figcaption>
+			</figure>
+			<figure>
+				<a href="images/build-4.jpg" target="_blank" rel="noopener"><img src="images/build-4.jpg" alt="The open drybox, now with cable glands, holding a finned voltage converter and wiring, connected through the hull to an endcap" loading="lazy"></a>
+				<figcaption><span class="step-n">4</span>Assembly: the drybox now has cable glands and is wired through the hull to the endcap.</figcaption>
+			</figure>
+			<figure>
+				<a href="images/build-5.jpg" target="_blank" rel="noopener"><img src="images/build-5.jpg" alt="A hand holding the empty drybox, packed with paper towel, with several wires sealed into its cable glands" loading="lazy"></a>
+				<figcaption><span class="step-n">5</span>Waterproof test of the drybox and its glands. We sealed several wires into a single gland with hot glue.</figcaption>
+			</figure>
+			<figure>
+				<a href="images/build-6.jpg" target="_blank" rel="noopener"><img src="images/build-6.jpg" alt="The Raspberry Pi Pico soldered onto a blue protoboard inside the drybox, next to a red leak sensor strip" loading="lazy"></a>
+				<figcaption><span class="step-n">6</span>The Pico soldered onto a protoboard inside the drybox, replacing the breadboard. The leak sensor is on the left.</figcaption>
+			</figure>
 		</div>
 
 		<div class="subhead">Key trade-offs</div>
@@ -240,57 +282,76 @@
 		<div class="stack reveal">
 			<article class="card decision">
 				<header>
-					<h3>Decision: <span class="ph">e.g., potting leads through cable glands vs. Deutsch connectors</span></h3>
+					<h3>Decision: electronic waterproofing</h3>
 					<div class="tags"><span class="tag">budget</span><span class="tag">time</span></div>
 				</header>
 				<div class="opt">
-					<span class="label">Alternative considered</span>
-					<p class="ph">What was the other path, and what would it have taken?</p>
+					<span class="label">Alternatives considered</span>
+					<p>Waterproofing with epoxy-filled 3D printed gaskets, wire clams, and Flex Tape.</p>
 				</div>
 				<div class="opt chosen">
 					<span class="label">What we chose</span>
-					<p class="ph">What you went with.</p>
+					<p>Using a drybox with cable glands, hot glue, and absorptive material to water seal the electronics.</p>
 				</div>
 				<div class="why">
-					<p class="ph">Why: the reasoning (cost, schedule, parts on hand, team experience). Note when the other option makes more sense for someone with a different budget or timeline.</p>
+					<p>The epoxy 3D printed gasket wasn’t waterproof, the wire clam did not fit the size of our wires, and Flex Tape would be too permanent (we need to take the drybox on and off regularly to recharge the batteries).</p>
 				</div>
 			</article>
 
 			<article class="card decision">
 				<header>
-					<h3>Decision: <span class="ph">e.g., Raspberry Pi 4 + Pico split vs. a single controller</span></h3>
-					<div class="tags"><span class="tag">familiarity</span><span class="tag">availability</span></div>
+					<h3>Decision: a Raspberry Pi plus a Pico, instead of one controller</h3>
+					<div class="tags"><span class="tag">familiarity</span><span class="tag">availability</span><span class="tag">safety</span></div>
 				</header>
 				<div class="opt">
 					<span class="label">Alternative considered</span>
-					<p class="ph">What was the other path?</p>
+					<p>Run everything from the Raspberry Pi alone. It would read the input and also generate the servo and speed-controller signals itself.</p>
 				</div>
 				<div class="opt chosen">
 					<span class="label">What we chose</span>
-					<p class="ph">What you went with.</p>
+					<p>The Pi only relays commands. A Pico in the vehicle makes the servo pulses and switches the pump.</p>
 				</div>
 				<div class="why">
-					<p class="ph">Why.</p>
+					<p>Linux on the Pi is not a real-time system. Timing-critical pulses are better made by a microcontroller. The Pico also fails safe on its own. It is powered over the USB cable, so if the cable is lost it loses power. The MOSFET gates are held low by pull-down resistors, so the pump stays off. The speed controller stops when its signal disappears. If the cable stays connected but the commands stop, the firmware does the same after half a second. The Pi is also a poor fit for driving motors and servos directly. It has only two hardware PWM channels, and we need five pulse outputs: four servos and the thruster speed controller. A microcontroller is the usual choice for that job, so the Pico drives the vehicle and the Pi handles the link to the operator.</p>
 				</div>
 			</article>
 
 			<article class="card decision">
 				<header>
-					<h3>Decision: <span class="ph">e.g., water-bladder ballast with pump + valve vs. alternative depth control</span></h3>
-					<div class="tags"><span class="tag">budget</span></div>
+					<h3>Decision: how the operator controls the vehicle</h3>
+					<div class="tags"><span class="tag">time</span><span class="tag">availability</span></div>
 				</header>
 				<div class="opt">
 					<span class="label">Alternative considered</span>
-					<p class="ph">What was the other path?</p>
+					<p>A hobby RC transmitter and receiver, with the receiver's outputs read by the Pico. This was in our first plan.</p>
 				</div>
 				<div class="opt chosen">
 					<span class="label">What we chose</span>
-					<p class="ph">What you went with.</p>
+					<p>A tethered setup. The Pico gets its commands over a USB cable from a Raspberry Pi on a surface buoy. The operator drives from a laptop with an Xbox controller. The laptop reaches the buoy over a Bluetooth network connection and SSH.</p>
 				</div>
 				<div class="why">
-					<p class="ph">Why.</p>
+					<p>We dropped the RC receiver because an RC link does not work underwater. The vehicle has to be tethered anyway, so the tether carries the commands. We used Bluetooth plus SSH because there is no Wi-Fi outside. The cost is a longer chain of parts that can fail. We saw this when the link kept dropping while the Pi ran from a laptop USB port and reported undervoltage. It connected reliably once the Pi ran from a power bank.</p>
 				</div>
 			</article>
+
+			<article class="card decision">
+				<header>
+					<h3>How long should we make our submarine?</h3>
+					<div class="tags"><span class="tag">time</span><span class="tag">availability</span></div>
+				</header>
+				<div class="opt">
+					<span class="label">Alternative considered</span>
+					<p>Split the tube into two 12 inch long compartments.</p>
+				</div>
+				<div class="opt chosen">
+					<span class="label">What we chose</span>
+					<p>Use a 22 inch tube for the body of the submarine.</p>
+				</div>
+				<div class="why">
+					<p>Long wires for the double walled design would have increased the risk of electrical failures.</p>
+				</div>
+			</article>
+
 		</div>
 	</div>
 </section>
@@ -306,42 +367,66 @@
 			</div>
 		</div>
 
-		<div class="grid-2 reveal">
+		<figure class="diagram reveal">
+			<a href="images/mechanical-diagram.png" target="_blank" rel="noopener" title="Open full size">
+				<img src="images/mechanical-diagram.png" alt="Labeled CAD of the AATV: killswitch, front endcap, front gasket, electronics drybox, internal weights, water pump, rear gasket, rear endcap, and elevator and rudder fins">
+			</a>
+			<figcaption>Labeled mechanical diagram of the full assembly.</figcaption>
+		</figure>
+
+		<div class="grid-3 reveal" style="margin-top:28px">
 			<figure>
-				<div class="media-ph"><div><strong>CAD render: full assembly</strong><code>images/cad-assembly.png</code></div></div>
-				<figcaption class="ph">Caption</figcaption>
+				<a href="images/cad-exploded.png" target="_blank" rel="noopener"><img class="cad" src="images/cad-exploded.png" alt="Exploded CAD view of the AATV showing the tail ring, rear bulkhead with servos and fins, hull tube, drybox, bilge pump, front endcap, and switch box"></a>
+				<figcaption>Exploded view: the tail ring, the rear bulkhead with its servos and fins, the hull tube, the drybox, and the front endcap with its switch.</figcaption>
 			</figure>
 			<figure>
-				<div class="media-ph"><div><strong>CAD: exploded view / section</strong><code>images/cad-exploded.png</code></div></div>
-				<figcaption class="ph">Caption</figcaption>
+				<a href="images/cad-section.jpg" target="_blank" rel="noopener"><img class="cad" src="images/cad-section.jpg" alt="CAD cross-section of the AATV hull showing the front endcap, the drybox inside the polycarbonate tube, and the rear section with its servos" loading="lazy"></a>
+				<figcaption>Cross-section of the hull in CAD: the front endcap, the drybox inside the tube, and the rear section with its servos.</figcaption>
+			</figure>
+			<figure>
+				<a href="images/cad-buoy.png" target="_blank" rel="noopener"><img class="cad" src="images/cad-buoy.png" alt="CAD render of the surface buoy: a box with clear panels mounted on a frame that sits on four foam floats" loading="lazy"></a>
+				<figcaption>The surface buoy in CAD. The box on top holds the Raspberry Pi 3B, and the frame sits on four foam floats.</figcaption>
+			</figure>
+		</div>
+
+		<div class="grid-2 photo-pair reveal" style="margin-top:28px">
+			<figure>
+				<img src="images/hull-bench.jpg" alt="The assembled AATV hull on a workbench: a clear tube between two white printed endcaps, with internals visible">
+				<figcaption>The assembled hull on the bench: a clear tube between two printed endcaps.</figcaption>
+			</figure>
+			<figure>
+				<img src="images/hull-interior.jpg" alt="Looking into the open end of the hull at the bilge pump and a steel cylinder">
+				<figcaption>Looking into the open hull: the bilge pump sits beside a steel weight.</figcaption>
 			</figure>
 		</div>
 
 		<div class="grid-2 reveal" style="margin-top:28px">
 			<div class="card">
 				<h3>Hull &amp; endcaps</h3>
-				<p class="ph">Describe the polycarbonate hull and PETG endcaps: dimensions, print settings, how they're fastened (threaded inserts?), and why.</p>
+				<p>We picked up the 7" polycarbonate tube from the shop. It came in large sections that we cut to length. We fastened PLA gaskets to it, with O-rings sealing from the inside.</p>
+				<p>There were threaded inserts in the gasket or in the endcap inside it. When tightened, they expanded the gasket outward. This let the O-ring make as much contact as possible with the inside of the polycarbonate.</p>
+				<p>The first part of the submarine we completed was the rear endcap. It supported the thruster and four servos, one on each side. The endcap went inside the rear gasket and had four threaded inserts, which let the gasket seal against the polycarbonate tube.</p>
 			</div>
 			<div class="card">
 				<h3>Sealing &amp; waterproofing</h3>
-				<p class="ph">O-ring gland design, cable glands and potting, dryboxes. How did you test for leaks? What failed along the way?</p>
+				<p>We picked up multiple dryboxes from the robolab, but we needed new ones because of the large size and number of our electrical components. We knew we'd have to drill holes in the dryboxes, which would compromise their waterproofing.</p>
+				<p>We started by testing our own cable gland design. It bolted in from the inside and had a standard-size O-ring outside the bolt circle. Wires passed through a hole in the center, which we sealed with epoxy. This failed because the epoxy couldn't get in between the wires well enough, which gave a poor seal.</p>
+				<p>We moved on to standard cable glands. Putting hot glue between the wires before the gland clamped down proved to be a really good seal against water. We tested it with a bucket of water we kept at our workbench.</p>
 			</div>
 			<div class="card">
 				<h3>Buoyancy &amp; ballast</h3>
-				<p class="ph">Foam tubes, water bladder, pump/valve layout. Include your buoyancy/mass calculation.</p>
+				<p> Water passively diffuses into the submarine via cracks in the ballast tank (clear tube). Water is then pumped out with the bilge pump. The bilge pump removes water faster than water leaks in. When the bilge is on, the submarine's buoyancy is greater than gravity (it floats). When the pump is off, the subamrine's buoyancy force is less than gravity, causing it to sink. </p>
 			</div>
 			<div class="card">
 				<h3>Actuators &amp; mounting</h3>
-				<p class="ph">Thruster and servo mounting, control surfaces, how loads are carried.</p>
+				<p>Fins are attached to submarines by using Metal Rods that slot through each servo horn, being reinforced by hot glue, allowing for the rods to stay in place. The fins are arranged in a “cross plane” formation replicating a plus sign. Our submarine contains four servos, with each servo being mounted to a 3D Printed Endcap. Similarly, our thruster is mounted onto the same endcap, on the triangular bracket. </p>
 			</div>
 		</div>
 
 		<div class="callout reveal">
 			<h4>Analysis</h4>
-			<p class="ph">Show any mechanical analysis: buoyancy balance, centre of mass vs. centre of buoyancy, O-ring squeeze, depth/pressure rating, thrust estimates. Equations, numbers, or screenshots of spreadsheets are all fine.</p>
+				<p>Acceleration can be determined by examining net forces on the submarine. The submarine’s system includes the submarine body, the servos, and the fins. The linear acceleration of the submarine is equivalent to the net force of the submarine divided by its mass. The submarine’s gravitational force is its mass (m) multiplied by Earth’s gravitational constant (g). Buoyancy is the force of  the water being displaced, which is based on the volume of the submarine. Thrust is the force provided by the thruster. After running CFD analysis, the submarine's inertial drag coefficient was determined to be 0.397, so drag has a large effect on the submarine's movement at high speeds.</p>
 		</div>
-
-		<p class="reveal"><span class="ph">Link to CAD files (Onshape / GrabCAD / repo)</span></p>
 	</div>
 </section>
 
@@ -357,9 +442,23 @@
 		</div>
 
 		<figure class="reveal">
-			<div class="media-ph wide"><div><strong>Full schematic</strong>KiCad export or clean hand drawing<br><code>images/schematic.png</code></div></div>
-			<figcaption class="ph">Caption. Reference designators (F1–F3, Q1–Q2, D3–D4, U6, G3–G4) should match the BOM.</figcaption>
+			<div class="card">
+				<h3>KiCad schematic</h3>
+				<p>Download the full AATV KiCad schematic as a PDF.</p>
+				<a class="btn btn-dark" href="kicad-schematic-v14.pdf" download>Download KiCad schematic</a>
+			</div>
+			<figcaption>Reference designators F1–F3, Q1–Q2, D3–D4, U6, and G3–G4 match the electrical system and BOM.</figcaption>
 		</figure>
+
+		<figure class="reveal">
+    	<img src="images/wiring_diagram.png" alt="Full wiring diagram">
+    	<figcaption>This wiring diagram is for non-soldered components. The arch signifies that the two wires aren't connected. The servo's green wire is positive, white is negative, and yellow is signal.</figcaption>
+		</figure>
+
+		<!-- <figure class="reveal">
+			<strong>Full wiring diagram</strong>KiCad export or clean hand drawing<br><code>images/wiring_diagram.png</code></div></div>
+			<figcaption class="ph">Caption. Reference designators (F1–F3, Q1–Q2, D3–D4, U6, G3–G4) should match the BOM.</figcaption>
+		</figure> -->
 
 		<div class="subhead">Power rails</div>
 		<!-- Values below come directly from our BOM notes. Verify against the final build. -->
@@ -369,12 +468,11 @@
 					<tr><th>Rail / path</th><th>Source</th><th>Protection</th><th>Loads</th></tr>
 				</thead>
 				<tbody>
-					<tr><td>Main battery</td><td>Zeee 3S LiPo, 5200 mAh</td><td>Main fuse F1 → kill switch</td><td>Bus bars → all high-current loads</td></tr>
-					<tr><td>12 V bus</td><td>Battery via bus bars</td><td>F3</td><td>Solenoid valve (switched by Q2)</td></tr>
+					<tr><td>Main battery</td><td>3S LiPo battery</td><td>Main fuse F1 → kill switch</td><td>Bus bars → all high-current loads</td></tr>
 					<tr><td>7.5 V servo rail</td><td>Buck converter, 20 A</td><td>1000 µF bulk cap at output</td><td>Savox SW-1250MG ×2, Hitec DB777WP ×2</td></tr>
-					<tr><td>24 V pump rail</td><td>12 → 24 V boost, 3 A</td><td>F2 (2.5 A)</td><td>Rule bilge pump (switched by Q1)</td></tr>
-					<tr><td>Thruster</td><td><span class="ph">source</span></td><td><span class="ph">fuse</span></td><td>Diamond Dynamics thruster, 5–13 A</td></tr>
-					<tr><td>Compute</td><td>Anker USB battery pack</td><td>n/a (isolated)</td><td>Raspberry Pi 4 → Pico over USB</td></tr>
+					<tr><td>12 V pump rail</td><td>12 V, 3 A</td><td>F2 (2.5 A)</td><td>Rule bilge pump (switched by Q1)</td></tr>
+					<tr><td>Thruster</td><td>12 V bus</td><td>F3</td><td>Diamond Dynamics thruster, 5–13 A</td></tr>
+					<tr><td>Compute</td><td>Anker USB battery pack</td><td>n/a (isolated)</td><td>Raspberry Pi 3B → Pico over USB</td></tr>
 				</tbody>
 			</table>
 		</div>
@@ -382,31 +480,51 @@
 		<div class="grid-2 reveal" style="margin-top:28px">
 			<div class="card">
 				<h3>Switching board (U6)</h3>
-				<p class="ph">Explain the low-side MOSFET switches (Q1, Q2 IRLZ44N) and flyback diodes (D3, D4 1N5822): why logic-level, why Schottky, gate resistor values.</p>
+				<p>Since the 12 V pump has no signal wire, it is controlled by a MOSFET switch that connects to the Raspberry Pi Pico.</p>
 			</div>
 			<div class="card">
 				<h3>Battery monitoring</h3>
-				<p class="ph">ADS1115 + JST-XH balance lead: divider resistor values and how cell voltages are computed.</p>
+				<p>The battery's balance lead has a tap after each of the three cells. Each tap goes through a resistor divider into one input of an ADS1115 16-bit converter. The Pico reads the converter over I²C. The cells are found by subtracting neighbouring taps. Cell 1 is the first tap. Cell 2 is the second tap minus the first. Cell 3 is the third tap minus the second. The vehicle design uses dividers of 100k/200k, 200k/100k and 100k/30k. These keep every input under 3 V on the Pico's 3.3 V supply.</p>
+				<p>We tested the idea on the bench with an Arduino Nano and 20k/10k dividers (÷3) on the ADS1115's ±6.144 V range, powered from 5 V. The program flagged our first wiring as out of range. The taps had been connected in reverse order. With the order fixed it read the cells at 4.230, 4.210 and 4.205 V and the pack at 12.645 V. That is a spread of 25 mV before calibration. The software limits are a warning at a pack voltage of 10.8 V, a stop at 10.2 V, and a stop if any cell goes under 3.3 V. The monitor is not part of the vehicle firmware yet.</p>
 			</div>
 			<div class="card">
 				<h3>Sensors</h3>
-				<p class="ph">Tritech Micron sonar and leak sensor wiring and interfaces.</p>
+				<p><b>Leak sensor.</b> This Arduino-style three-pin water sensor (signal, +, -) is powered from the Pico's 3.3 V pin, so its signal cannot exceed the Pico's digital input limit.</p>
 			</div>
 			<div class="card">
 				<h3>Wiring &amp; harnessing</h3>
-				<p class="ph">Wire gauges (14 AWG outer / 20 AWG inner), terminals, how wires pass through the hull.</p>
+				<p>All servo wire harness wires are 14 gauge to protect wires melting from high stall current, and are inserted through the drybox with a special technique with hot glue to fill in gaps between wires into the glands, and on both sides have DuPont connectors. With the pump constantly running and thruster running at ~50% and the servos running on regular intervals, we expect a runtime of ~38 minutes.</p>
 			</div>
 		</div>
 
 		<div class="callout reveal">
 			<h4>Analysis</h4>
-			<p class="ph">Power budget (current draw per load, worst case total vs. battery and converter ratings), fuse sizing rationale, expected runtime, voltage-divider calculations.</p>
+			<h3>Power budget</h3>
+			<div class="table-wrap">
+				<table class="spec">
+					<thead>
+						<tr><th>Load</th><th>Rail</th><th>Budget current</th><th>Load power</th></tr>
+					</thead>
+					<tbody>
+						<tr><td>Bilge pump</td><td>12 V</td><td>1 A</td><td>12 W</td></tr>
+						<tr><td>Thruster</td><td>12 V</td><td>12 A</td><td>144 W</td></tr>
+						<tr><td>Rudder servos ×2</td><td>7.5 V</td><td>0.15 A × 2 = 0.30 A</td><td>2.25 W</td></tr>
+						<tr><td>Elevator servos ×2</td><td>7.5 V</td><td>0.30 A × 2 = 0.60 A</td><td>4.50 W</td></tr>
+					</tbody>
+					<tfoot>
+						<tr><td>Budgeted subtotal</td><td>Multiple rails</td><td>13.9 A summed across rails</td><td>162.75 W</td></tr>
+					</tfoot>
+				</table>
+			</div>
+			<p><strong>Converter and fuse checks.</strong> The battery has a 30 A fuse because the maximum current draw is around 13.9 A. Additionally, the pump has a 2.5 A fuse as per its data sheet.</p>
+			<p><strong>Battery and expected runtime.</strong> Usable runtime when thrust is 80% and all other systems are at full power is approximately (45.88 Wh/162.75 W) = 16.9 minutes. The Raspberry Pi 3B is powered by its separate battery pack, so it is excluded.</p>
+			<p><strong>Voltage-divider calculations.</strong> For each tap, V<sub>out</sub> = V<sub>tap</sub> × R<sub>bottom</sub> / (R<sub>top</sub> + R<sub>bottom</sub>). The 100 kΩ / 200 kΩ, 200 kΩ / 100 kΩ, and 100 kΩ / 30 kΩ top/bottom dividers produce about 2.80 V, 2.80 V, and 2.91 V. These voltages are ideal for the Raspberry Pi Pico to receive.</p>
 		</div>
 	</div>
 </section>
 
 <!-- ============================ 07 SOFTWARE ============================ -->
-<section class="block dark" id="software">
+<section class="block" id="software">
 	<div class="wrap">
 		<div class="section-head reveal">
 			<div class="section-num">07</div>
@@ -417,42 +535,54 @@
 		</div>
 
 		<!-- Replace href with your repo URL -->
-		<a class="repo-card reveal" href="#" rel="noopener">
+		<a class="repo-card reveal" href="https://github.com/Glorb456/pie_final_AATV" rel="noopener">
 			<span class="icon">&lt;/&gt;</span>
-			<span><b>Complete source code</b><small class="ph">github.com/your-org/aatv</small></span>
+			<span><b>Complete source code</b><small>github.com/Glorb456/pie_final_AATV</small></span>
 			<span class="arrow">→</span>
 		</a>
 
-		<div class="grid-2 reveal" style="margin-top:28px">
+		<div class="grid-2 software-layout reveal" style="margin-top:28px">
 			<figure>
-				<div class="media-ph"><div><strong>Software architecture diagram</strong>Processes, threads, message flow<br><code>images/software-arch.png</code></div></div>
-				<figcaption class="ph">Caption</figcaption>
+				<img src="images/software-arch.png" alt="Software architecture diagram showing processes, threads, and message flow">
+				<figcaption>How the three programs pass commands. The laptop reads the Xbox controller and sends a command line to the Pi over SSH 20 times a second. The Pi forwards each command to the Pico over USB. The Pico checks for a timeout, an emergency, and arming before it sets the outputs, every 10 ms.</figcaption>
 			</figure>
 			<div class="stack">
 				<div class="card">
-					<h3>Raspberry Pi 4 <span class="tag outline">high level</span></h3>
-					<p class="ph">What it runs (controller input, sonar processing, etc.), language, and main loop structure.</p>
+					<h3>Laptop <span class="tag outline">operator</span></h3>
+					<p><code>laptop_controller.py</code> is written in Python with pygame. This reads the wired Xbox controller, applies a deadzone to the sticks, then it runs the arming logic. The vehicle only moves after RB has been held for a second with the left stick centred and the triggers released. The emergency button disarms it. Twenty times a second it builds one line, <code>C thr rud elv pump valve arm emerg</code>, and writes it to a single SSH session open to the Pi. When the program ends it sends a stop line.</p>
+				</div>
+				<div class="card">
+					<h3>Raspberry Pi 3B <span class="tag outline">relay on the buoy</span></h3>
+					<p><code>pi_forwarder.py</code> is a short Python program started over SSH. It opens the Pico's USB serial port. It passes each command line from the SSH session to the Pico. It copies the Pico's status lines back. If the SSH session ends it sends a stop line before it exits. It makes no driving decisions.</p>
 				</div>
 				<div class="card">
 					<h3>Raspberry Pi Pico <span class="tag outline">firmware</span></h3>
-					<p class="ph">What it runs (servo PWM, pump/valve switching, BMS reads), language, how it talks to the Pi.</p>
+					<p><code>pico_main.py</code> runs as <code>main.py</code> in MicroPython. It reads command lines from USB serial and checks each one before anything moves. It boots disarmed. It only arms after it has seen a disarmed line and then an armed line, so a laptop that was already armed cannot arm it after a reset. If no command arrives for 500 ms it stops everything. The emergency flag turns the pump on and everything else off. It works even when disarmed. The pump and valve can never be on together. The thruster waits four seconds at neutral after power-up to arm its speed controller, and its pulse is capped at 20 % of full range. A rebind mode lets us reassign the four servo outputs from the controller after rewiring. It saves the table in a file on the Pico.</p>
 				</div>
 			</div>
 		</div>
 
 		<div class="subhead">External dependencies</div>
 		<ul class="deps reveal">
-			<li><b class="ph">OS on the Raspberry Pi 4 + version</b><small>Pi 4</small></li>
-			<li><b class="ph">Pico runtime/SDK (MicroPython / C SDK / Arduino) + version</b><small>Pico</small></li>
-			<li><b class="ph">Language + version</b><small>Pi 4</small></li>
-			<li><b class="ph">Controller input library</b><small>Pi 4</small></li>
-			<li><b class="ph">Sonar interface library / driver</b><small>Pi 4</small></li>
-			<li><b class="ph">ADS1115 library</b><small>Pico</small></li>
+			<li><b>Raspberry Pi OS (Debian, 64-bit), kernel 6.18</b><small>Pi 3B</small></li>
+			<li><b>MicroPython v1.29.0</b><small>Pico</small></li>
+			<li><b>Python 3.12 on the laptop, Python 3 on the Pi</b><small>laptop and Pi</small></li>
+			<li><b>pygame 2.6.1 (controller input)</b><small>laptop</small></li>
+			<li><b>pyserial 3.5 (USB serial to the Pico) and mpremote 1.29 (copying files to the Pico)</b><small>Pi and laptop</small></li>
+			<li><b>Adafruit ADS1X15 library, 2.5 or newer (battery monitor bench test, Arduino Nano)</b><small>bench test</small></li>
 		</ul>
 
 		<div class="subhead">Build &amp; run</div>
 		<div class="card reveal">
-			<p class="ph">Step-by-step: flash the Pico, set up the Pi, pair the controller, start the code. Someone with the same parts should be able to get it running from this alone.</p>
+			<ol>
+				<li>Flash MicroPython on the Pico. With the Pico on the laptop's USB, copy the firmware and restart it: <code>mpremote cp pico_main.py :main.py</code>, then <code>mpremote reset</code>.</li>
+				<li>Set up the Pi. Use Raspberry Pi OS with SSH on, <code>bluez-tools</code>, a network bridge <code>pan0</code> at 192.168.50.1/24, and a systemd service that runs <code>bt-network -s nap pan0</code> at boot. Put <code>pi_forwarder.py</code> in the user's home folder and install <code>python3-serial</code>.</li>
+				<li>Pair the laptop with the Pi. Add a NetworkManager Bluetooth connection with the address 192.168.50.2/24. Set up SSH key login.</li>
+				<li>Power the Pi from a power bank rated 2.4 A or more. In our tests a laptop USB port was not enough and the link kept dropping.</li>
+				<li>Plug the Pico into one of the Pi's USB ports. It appears as <code>/dev/ttyACM0</code>. Plug the controller into the laptop.</li>
+				<li>On the laptop, bring the Bluetooth connection up. Wait about 15 seconds. Check <code>ping 192.168.50.1</code>. Then run <code>python3 laptop_controller.py</code> from a virtual environment with pygame installed.</li>
+				<li>Hold RB for one second to arm. LB is the emergency ascent.</li>
+			</ol>
 		</div>
 	</div>
 </section>
@@ -475,7 +605,7 @@
 				<span class="s" data-bind="replication-note"></span>
 			</div>
 			<div class="stat">
-				<span class="k">Reimbursed spend</span>
+				<span class="k">Spent</span>
 				<span class="v" data-bind="purchased">—</span>
 				<span class="s">Purchased with course budget</span>
 			</div>
@@ -492,7 +622,7 @@
 		</div>
 
 		<!-- Set data-budget to 250 or 350 (if approved). -->
-		<div class="budget reveal" id="budget" data-budget="350">
+		<div class="budget reveal" id="budget" data-budget="900">
 			<div class="budget-top">
 				<span>Course budget used</span>
 				<span><b data-bind="purchased">—</b> of <b data-bind="budget">—</b></span>
@@ -506,7 +636,6 @@
 			<button class="chip" data-filter="purchased" aria-pressed="false">Purchased</button>
 			<button class="chip" data-filter="owned" aria-pressed="false">Owned / free</button>
 			<button class="chip" data-filter="stock" aria-pressed="false">Lab stock</button>
-			<button class="chip" data-filter="needs" aria-pressed="false">Needs estimate</button>
 			<input class="bom-search" type="search" placeholder="Search parts…" aria-label="Search parts">
 		</div>
 
@@ -534,269 +663,61 @@
 					</tr>
 				</thead>
 
-				<tbody data-group="Propulsion &amp; ballast">
-					<tr data-source="purchased" data-unit="66.99" data-qty="1">
-						<td>Underwater thruster (Diamond Dynamics)</td>
-						<td class="desc">Bidirectional brushless thruster (propeller), 5–13 A</td>
-						<td class="pn">B09BVKB3KD</td>
-						<td class="links"><a href="https://www.amazon.com/DIAMONDDYNAMICS-Underwater-bi-Directional-Photography-Exploration/dp/B09BVKB3KD">Amazon</a><a href="https://www.amazon.com/APISQUEEN-Brushless-Underwater-Thruster-Inflatable/dp/B0BW9TLCYZ">Alt 1</a><a href="https://www.amazon.com/ApisQueen-Underwater-Waterproof-Brushless-Inflatable/dp/B0H98ZL9DV">Alt 2</a></td>
-					</tr>
-					<tr data-source="purchased" data-unit="39.00" data-qty="1">
-						<td>Solenoid valve, 12 V normally closed</td>
-						<td class="desc">Pump system valve; direct-acting (zero minimum pressure); runs from the 12 V bus through F3</td>
-						<td class="pn">B0H285QRFH</td>
-						<td class="links"><a href="https://www.amazon.com/Underwater-Fountain-Stainless-Waterproof-12VDC-NORMALLY/dp/B0H285QRFH">Amazon</a></td>
-					</tr>
-					<tr data-source="owned" data-est="" data-qty="1">
-						<td>Rule bilge pump (standard 360–1100 GPH)</td>
-						<td class="desc">Bilge pump</td>
-						<td class="pn"></td>
-						<td class="links"><a href="https://www.xylem.com/siteassets/brand/rule/resources/manual/bilge-pump-standard-360-1100-gph.pdf">Datasheet</a></td>
-					</tr>
-					<tr data-source="owned" data-est="" data-qty="1">
-						<td>Running water bladder</td>
-						<td class="desc">Ballast</td>
-						<td class="pn"></td>
-						<td class="links"></td>
-					</tr>
-					<tr data-source="owned" data-est="" data-qty="2">
-						<td>Savox SW-1250MG servo</td>
-						<td class="desc">Waterproof digital metal-gear servo, 0.005–0.15–2.4 A</td>
-						<td class="pn">SW-1250MG</td>
-						<td class="links"><a href="https://savox-servo.com/en/product/SW-1250MG/savox-servo-sw-1250mg-digital-high-voltage-coreless-motor-waterproof-metal-gear">Savox</a></td>
-					</tr>
-					<tr data-source="owned" data-est="" data-qty="2">
-						<td>Hitec DB777WP servo</td>
-						<td class="desc">Waterproof 32-bit low-profile metal-case servo, 0.035–0.3–4 A</td>
-						<td class="pn">DB777WP</td>
-						<td class="links"><a href="https://hitecrcd.com/db777wp-32-bit-low-profile-waterproof-metal-case-servo/">Hitec</a></td>
-					</tr>
+				<tbody data-group="Propulsion &amp; hull">
+					<tr data-source="purchased" data-unit="120" data-qty="1"><td>Thruster</td><td class="desc">Propeller, 5–13 A</td><td class="pn"></td><td class="links"><a href="https://www.amazon.com/dp/B0H98ZL9DV">Amazon</a><a href="https://www.amazon.com/APISQUEEN-Brushless-Underwater-Thruster-Inflatable/dp/B0BW9TLCYZ">Alt 1</a></td></tr>
+					<tr data-source="purchased" data-unit="7.08" data-qty="2"><td>Clear tubing</td><td class="desc">Pressure release and USB sheathing</td><td class="pn">B0BZHXS6Y9</td><td class="links"><a href="https://www.amazon.com/ID-OD-Pressure-Flexible-Reinforced/dp/B0BZHXS6Y9">Amazon</a></td></tr>
+					<tr data-source="owned" data-est="29.99" data-qty="1"><td>Bilge pump</td><td class="desc">500 GPH, 12 V</td><td class="pn"></td><td class="links"><a href="https://nvnmarine.com/products/rule-500-gph-standard-bilge-pump-12v-25da">Supplier</a></td></tr>
+					<tr data-source="purchased" data-unit="15" data-qty="1"><td>Tubing for bilge pump</td><td class="desc">Buoyancy control</td><td class="pn">B09PN74Y2B</td><td class="links"><a href="https://www.amazon.com/gp/product/B09PN74Y2B">Amazon</a></td></tr>
+					<tr data-source="owned" data-est="4.34" data-qty="1"><td>Polycarb tube</td><td class="desc">Hull tubing</td><td class="pn"></td><td class="links"><a href="https://www.indiamart.com/proddetail/circular-acrylic-tube-6463275988.html">IndiaMART</a></td></tr>
+					<tr data-source="owned" data-est="5" data-qty="1"><td>Foam tubes</td><td class="desc">Buoyancy; cut to size</td><td class="pn"></td><td class="links"><a href="https://www.walmart.com/ip/Big-Joe-Swim-Foam-Pool-Noodle-GREEN/7775403727">Walmart</a></td></tr>
+					<tr data-source="owned" data-est="81.54" data-qty="2"><td>Savox servos</td><td class="desc">Digital waterproof servos</td><td class="pn">SW-1250MG</td><td class="links"><a href="https://savox-servo.com/en/product/SW-1250MG/savox-servo-sw-1250mg-digital-high-voltage-coreless-motor-waterproof-metal-gear">Savox</a></td></tr>
+					<tr data-source="owned" data-est="121.18" data-qty="2"><td>Hitec servos</td><td class="desc">Digital waterproof servos</td><td class="pn">DB777WP</td><td class="links"><a href="https://www.ebay.com/itm/137985117764">eBay</a></td></tr>
 				</tbody>
 
 				<tbody data-group="Power">
-					<tr data-source="purchased" data-unit="56.79" data-qty="1">
-						<td>Zeee 3S LiPo battery 5200 mAh</td>
-						<td class="desc">Main power</td>
-						<td class="pn">B0FWB7486K</td>
-						<td class="links"><a href="https://www.amazon.com/Zeee-Battery-5200mAh-Connector-Airplane/dp/B0FWB7486K">Amazon</a></td>
-					</tr>
-					<tr data-source="purchased" data-unit="16.99" data-qty="1">
-						<td>3S LiPo balance charger</td>
-						<td class="desc">Charges main battery; 2S–4S, 5 A+, JST-XH balance port; add a LiPo-safe bag (skip if lab has one)</td>
-						<td class="pn">B0FPDJP4GK</td>
-						<td class="links"><a href="https://www.amazon.com/SSUPCHG-Battery-Charger-Balance-Chargers/dp/B0FPDJP4GK">Amazon</a></td>
-					</tr>
-					<tr data-source="purchased" data-unit="9.99" data-qty="1">
-						<td>EC5 pigtails, 3 pairs</td>
-						<td class="desc">Battery to main fuse F1 and kill switch; 12 AWG silicone, 10–15 cm, 40 A+</td>
-						<td class="pn">B0BLLL4FFS</td>
-						<td class="links"><a href="https://www.amazon.com/dp/B0BLLL4FFS">Amazon</a></td>
-					</tr>
-					<tr data-source="purchased" data-unit="7.29" data-qty="1">
-						<td>Waterproof fuse holders + fuses</td>
-						<td class="desc">Fuses and holders</td>
-						<td class="pn">B0D7D25G62</td>
-						<td class="links"><a href="https://www.amazon.com/Upgraded-Waterproof-Standard-YNZDRWA-Holders/dp/B0D7D25G62">Amazon</a></td>
-					</tr>
-					<tr data-source="purchased" data-unit="8.99" data-qty="1">
-						<td>Waterproof kill switch (FUAUJUE)</td>
-						<td class="desc">Emergency shutoff; rated 25 A DC continuous or more</td>
-						<td class="pn">B0H1G41XJX</td>
-						<td class="links"><a href="https://www.amazon.com/FUAUJUE-Waterproof-Switchs-Outdoor-Camping/dp/B0H1G41XJX">Amazon</a></td>
-					</tr>
-					<tr data-source="purchased" data-unit="12.99" data-qty="1">
-						<td>Bus bars (OONO)</td>
-						<td class="desc">High-current power distribution</td>
-						<td class="pn">B09D3BV22M</td>
-						<td class="links"><a href="https://www.amazon.com/OONO-Position-Terminal-Distribution-Module/dp/B09D3BV22M">Amazon</a></td>
-					</tr>
-					<tr data-source="purchased" data-unit="23.99" data-qty="1">
-						<td>Buck converter 7.5 V 20 A (WSOLDMA)</td>
-						<td class="desc">Voltage step down, 20 A</td>
-						<td class="pn"></td>
-						<td class="links"><a href="https://a.co/d/06rSrVbq">Amazon</a></td>
-					</tr>
-					<tr data-source="purchased" data-unit="14.96" data-qty="1">
-						<td>12 V to 24 V boost converter, waterproof, with fuse</td>
-						<td class="desc">Boost for bilge pump; 12 V in, 24 V out, 3 A; fed through F2 (2.5 A)</td>
-						<td class="pn">B07V7F93JP</td>
-						<td class="links"><a href="https://www.amazon.com/Voltage-Regulator-Converter-Waterproof-Transformer/dp/B07V7F93JP">Amazon</a></td>
-					</tr>
-					<tr data-source="purchased" data-unit="6.99" data-qty="1">
-						<td>Electrolytic capacitor 1000 µF (16 V+)</td>
-						<td class="desc">Bulk capacitor on the servo rail at the buck output; also 100 nF ceramic ×4 (from lab stock)</td>
-						<td class="pn">B0FVG77HZV</td>
-						<td class="links"><a href="https://www.amazon.com/12-5x20mm-Electrolytic-Capacitor-mircofarad-Capacitors/dp/B0FVG77HZV">Amazon</a></td>
-					</tr>
-					<tr data-source="purchased" data-unit="20.89" data-qty="1">
-						<td>Anker portable battery pack</td>
-						<td class="desc">Raspberry Pi 4 power</td>
-						<td class="pn">B0D5CLSMFB</td>
-						<td class="links"><a href="https://www.amazon.com/Anker-Portable-Charger-PowerIQ-Battery/dp/B0D5CLSMFB">Amazon</a></td>
-					</tr>
+					<tr data-source="purchased" data-unit="20.89" data-qty="1"><td>Battery pack</td><td class="desc">Raspberry Pi 3B power</td><td class="pn">B0D5CLSMFB</td><td class="links"><a href="https://www.amazon.com/Anker-Portable-Charger-PowerIQ-Battery/dp/B0D5CLSMFB">Amazon</a></td></tr>
+					<tr data-source="purchased" data-unit="12" data-qty="1"><td>Battery</td><td class="desc">Main power</td><td class="pn"></td><td class="links"><a href="https://lilianne.badsaede.com/index.php?route=product/product&product_id=216418365">Supplier</a></td></tr>
+					<tr data-source="purchased" data-unit="23.99" data-qty="1"><td>Buck converter 7.5 V 20 A</td><td class="desc">Voltage step-down</td><td class="pn">WSOLDMA</td><td class="links"><a href="https://a.co/d/06rSrVbq">Amazon</a></td></tr>
+					<tr data-source="purchased" data-unit="7.29" data-qty="1"><td>Fuses and holders</td><td class="desc">Waterproof fuse holders and fuses; gauge 12</td><td class="pn">B0D7D25G62</td><td class="links"><a href="https://www.amazon.com/Upgraded-Waterproof-Standard-YNZDRWA-Holders/dp/B0D7D25G62">Amazon</a></td></tr>
+					<tr data-source="purchased" data-unit="8.99" data-qty="1"><td>Waterproof kill switch</td><td class="desc">Emergency shutoff; 25 A DC continuous or more</td><td class="pn">B0H1G41XJX</td><td class="links"><a href="https://www.amazon.com/FUAUJUE-Waterproof-Switchs-Outdoor-Camping/dp/B0H1G41XJX">Amazon</a></td></tr>
+					<tr data-source="purchased" data-unit="12.99" data-qty="1"><td>Bus bars</td><td class="desc">High-voltage transmission</td><td class="pn">B09D3BV22M</td><td class="links"><a href="https://www.amazon.com/OONO-Position-Terminal-Distribution-Module/dp/B09D3BV22M">Amazon</a></td></tr>
+					<tr data-source="purchased" data-unit="9.99" data-qty="1"><td>EC5 pigtails, 3 pairs</td><td class="desc">Battery to main fuse F1 and kill switch; 12 AWG, 40 A+</td><td class="pn">B0BLLL4FFS</td><td class="links"><a href="https://www.amazon.com/dp/B0BLLL4FFS">Amazon</a></td></tr>
+					<tr data-source="purchased" data-unit="6.99" data-qty="1"><td>Electrolytic capacitor 1000 µF</td><td class="desc">16 V or more; 100 nF ceramic ×4</td><td class="pn">B0FVG77HZV</td><td class="links"><a href="https://www.amazon.com/12-5x20mm-Electrolytic-Capacitor-mircofarad-Capacitors/dp/B0FVG77HZV">Amazon</a></td></tr>
 				</tbody>
 
 				<tbody data-group="Control, sensing &amp; compute">
-					<tr data-source="owned" data-est="" data-qty="1">
-						<td>Raspberry Pi 4</td>
-						<td class="desc">Computation</td>
-						<td class="pn"></td>
-						<td class="links"></td>
-					</tr>
-					<tr data-source="owned" data-est="" data-qty="1">
-						<td>Raspberry Pi Pico</td>
-						<td class="desc">Microcontroller</td>
-						<td class="pn"></td>
-						<td class="links"><a href="https://pico.pinout.xyz/#i=asiup">Pinout</a></td>
-					</tr>
-					<tr data-source="purchased" data-unit="7.99" data-qty="1">
-						<td>ADS1115 breakout</td>
-						<td class="desc">16-bit ADC for BMS cell monitoring</td>
-						<td class="pn">B0DZSP4CG8</td>
-						<td class="links"><a href="https://www.amazon.com/Converter-Precision-Development-Programmable-Amplifier/dp/B0DZSP4CG8">Amazon</a></td>
-					</tr>
-					<tr data-source="owned" data-est="" data-qty="1">
-						<td>Tritech Micron sonar</td>
-						<td class="desc">Ultrasonic sensor</td>
-						<td class="pn">Micron Sonar</td>
-						<td class="links"><a href="https://www.tritech.co.uk/files/Datasheets/Micron-Sonar-2023-datasheet-rev8.pdf">Datasheet</a></td>
-					</tr>
-					<tr data-source="owned" data-est="" data-qty="1">
-						<td>Arduino leak sensor</td>
-						<td class="desc">Leak detection</td>
-						<td class="pn"></td>
-						<td class="links"></td>
-					</tr>
-					<tr data-source="owned" data-est="" data-qty="1">
-						<td>Xbox/PS Bluetooth controller</td>
-						<td class="desc">Control input</td>
-						<td class="pn"></td>
-						<td class="links"></td>
-					</tr>
-					<tr data-source="purchased" data-unit="9.99" data-qty="1">
-						<td>IRLZ44N logic-level N-MOSFET, 10-pack</td>
-						<td class="desc">Q1, Q2: Pico switches pump and valve (low side)</td>
-						<td class="pn">IRLZ44N</td>
-						<td class="links"><a href="https://www.amazon.com/dp/B0CBKH4XGL">Amazon</a></td>
-					</tr>
-					<tr data-source="purchased" data-unit="5.99" data-qty="1">
-						<td>1N5822 Schottky diode, 30-pack</td>
-						<td class="desc">D3, D4: clamp pump and valve turn-off spikes; 40 V+ reverse, 3 A+ forward</td>
-						<td class="pn">1N5822</td>
-						<td class="links"><a href="https://www.amazon.com/dp/B0FC2CBJ57">Amazon</a></td>
-					</tr>
-					<tr data-source="stock" data-est="" data-qty="1">
-						<td>Resistor assortment (1/4 W, 1% metal film)</td>
-						<td class="desc">220 Ω ×7, 10k ×3, 100k ×3, 47k ×1, 200k ×1, 330k ×1, 4.7k ×2 (optional I²C pull-ups)</td>
-						<td class="pn"></td>
-						<td class="links"></td>
-					</tr>
-					<tr data-source="purchased" data-unit="8.99" data-qty="1">
-						<td>Solderable breadboard (EPLZON)</td>
-						<td class="desc">Holds the Pico and the U6 switch board (Q1, Q2, D3, D4, R14, R18)</td>
-						<td class="pn">B09X1CV9ST</td>
-						<td class="links"><a href="https://www.amazon.com/EPLZON-Solder-able-Breadboard-Electronics-Compatible/dp/B09X1CV9ST">Amazon</a></td>
-					</tr>
+					<tr data-source="owned" data-est="4" data-qty="1"><td>Raspberry Pi Pico</td><td class="desc">Microcontroller</td><td class="pn">4864</td><td class="links"><a href="https://www.adafruit.com/product/4864">Adafruit</a></td></tr>
+					<tr data-source="purchased" data-unit="7.99" data-qty="1"><td>ADS1115 breakout</td><td class="desc">BMS ADC</td><td class="pn">B0DZSP4CG8</td><td class="links"><a href="https://www.amazon.com/Converter-Precision-Development-Programmable-Amplifier/dp/B0DZSP4CG8">Amazon</a></td></tr>
+					<tr data-source="owned" data-est="16" data-qty="1"><td>Xbox/PS Bluetooth controller</td><td class="desc">Control input</td><td class="pn"></td><td class="links"><a href="https://www.ebay.com/itm/287729580057">eBay</a></td></tr>
+					<tr data-source="owned" data-est="1.09" data-qty="1"><td>Arduino leak sensor</td><td class="desc">Leak detection</td><td class="pn"></td><td class="links"><a href="https://www.aliexpress.us/item/3256809551324279.html">AliExpress</a></td></tr>
+					<tr data-source="purchased" data-unit="9.99" data-qty="1"><td>IRLZ44N logic-level N-MOSFET, 10-pack</td><td class="desc">Q1 and Q2 low-side switches</td><td class="pn">IRLZ44N</td><td class="links"><a href="https://www.amazon.com/dp/B0CBKH4XGL">Amazon</a></td></tr>
+					<tr data-source="purchased" data-unit="5.99" data-qty="1"><td>1N5822 Schottky diode, 30-pack</td><td class="desc">D3 and D4 flyback clamps</td><td class="pn">1N5822</td><td class="links"><a href="https://www.amazon.com/dp/B0FC2CBJ57">Amazon</a></td></tr>
+					<tr data-source="owned" data-est="9.95" data-qty="1"><td>Resistors</td><td class="desc">Mixed 1/4 W, 1% metal-film resistor assortment</td><td class="pn"></td><td class="links"><a href="https://www.elexp.com/products/13rk2501resistor-kit-1-4w-5-365pcs">Elexp</a></td></tr>
+					<tr data-source="purchased" data-unit="8.99" data-qty="1"><td>Solderable breadboard</td><td class="desc">Holds the Pico and U6 switch board</td><td class="pn">B09X1CV9ST</td><td class="links"><a href="https://www.amazon.com/EPLZON-Solder-able-Breadboard-Electronics-Compatible/dp/B09X1CV9ST">Amazon</a></td></tr>
+					<tr data-source="owned" data-est="19.89" data-qty="1"><td>Orange Pi/microcontroller</td><td class="desc">Programming/computation</td><td class="pn"></td><td class="links"><a href="https://www.aliexpress.us/item/3256811428787616.html">AliExpress</a></td></tr>
 				</tbody>
 
 				<tbody data-group="Wiring &amp; connectors">
-					<tr data-source="purchased" data-unit="14.99" data-qty="1">
-						<td>14 AWG marine wire (15 ft)</td>
-						<td class="desc">Outer wiring, 10 A</td>
-						<td class="pn">B0DZW2VS99</td>
-						<td class="links"><a href="https://www.amazon.com/dp/B0DZW2VS99">Amazon</a></td>
-					</tr>
-					<tr data-source="purchased" data-unit="12.89" data-qty="1">
-						<td>20 AWG stranded wire (Fermerry)</td>
-						<td class="desc">Inner wiring, 15 A</td>
-						<td class="pn">B089CFST2X</td>
-						<td class="links"><a href="https://www.amazon.com/Fermerry-Stranded-Electronic-Electrical-Automotive/dp/B089CFST2X">Amazon</a></td>
-					</tr>
-					<tr data-source="purchased" data-unit="13.99" data-qty="1">
-						<td>Screw-in terminal connectors (Molence)</td>
-						<td class="desc">Wire to board connection, 22–14 AWG</td>
-						<td class="pn">B0CH8RHCNY</td>
-						<td class="links"><a href="https://www.amazon.com/Molence-Terminal-Connector-Terminals-22-14AWG/dp/B0CH8RHCNY">Amazon</a></td>
-					</tr>
-					<tr data-source="purchased" data-unit="7.99" data-qty="1">
-						<td>JST-XH 4-pin connector</td>
-						<td class="desc">BMS connector</td>
-						<td class="pn">B0DLMMF4GT</td>
-						<td class="links"><a href="https://www.amazon.com/ZSDZFYLLK-2-54mm-Connector-Silicone-XH2-54/dp/B0DLMMF4GT">Amazon</a></td>
-					</tr>
-					<tr data-source="purchased" data-unit="6.88" data-qty="1">
-						<td>USB-A to micro-B cable, 3 m</td>
-						<td class="desc">Pico power and data</td>
-						<td class="pn">B071S5NTDR</td>
-						<td class="links"><a href="https://www.amazon.com/Amazon-Basics-Charging-Transfer-Gold-Plated/dp/B071S5NTDR">Amazon</a></td>
-					</tr>
-					<tr data-source="purchased" data-unit="7.08" data-qty="2">
-						<td>Clear vinyl tubing (EZ-FLO)</td>
-						<td class="desc">Pressure release and USB sheathing</td>
-						<td class="pn">B08SNXDMJ5</td>
-						<td class="links"><a href="https://www.amazon.com/EZ-FLO-98568-Clear-Vinyl-Tubing/dp/B08SNXDMJ5">Amazon</a></td>
-					</tr>
-					<tr data-source="purchased" data-unit="21.99" data-qty="1" data-flag="Not in current wiring: set qty to 0 or remove">
-						<td>Deutsch connector kit</td>
-						<td class="desc">Waterproof connectors; leads are currently potted through glands instead</td>
-						<td class="pn">B0C49CY5T8</td>
-						<td class="links"><a href="https://www.amazon.com/dp/B0C49CY5T8">Amazon</a></td>
-					</tr>
+					<tr data-source="purchased" data-unit="14.99" data-qty="0"><td>14 AWG wire (15 ft)</td><td class="desc">Outer wiring; 10 A</td><td class="pn">B0DZW2VS99</td><td class="links"><a href="https://www.amazon.com/dp/B0DZW2VS99">Amazon</a></td></tr>
+					<tr data-source="purchased" data-unit="12.89" data-qty="0"><td>20 AWG wire</td><td class="desc">Inner wiring; 15 A</td><td class="pn">B089CFST2X</td><td class="links"><a href="https://www.amazon.com/Fermerry-Stranded-Electronic-Electrical-Automotive/dp/B089CFST2X">Amazon</a></td></tr>
+					<tr data-source="purchased" data-unit="13.99" data-qty="1"><td>Screw-in terminal connectors</td><td class="desc">Wire-to-board connection, 22–14 AWG</td><td class="pn">B0CH8RHCNY</td><td class="links"><a href="https://www.amazon.com/Molence-Terminal-Connector-Terminals-22-14AWG/dp/B0CH8RHCNY">Amazon</a></td></tr>
+					<tr data-source="purchased" data-unit="7.99" data-qty="1"><td>JST-XH 4-pin connector</td><td class="desc">BMS connector</td><td class="pn">B0DLMMF4GT</td><td class="links"><a href="https://www.amazon.com/ZSDZFYLLK-2-54mm-Connector-Silicone-XH2-54/dp/B0DLMMF4GT">Amazon</a></td></tr>
+					<tr data-source="purchased" data-unit="6.88" data-qty="1"><td>USB-A to micro-B cable, 3 m</td><td class="desc">Pico power and data</td><td class="pn">B071S5NTDR</td><td class="links"><a href="https://www.amazon.com/Amazon-Basics-Charging-Transfer-Gold-Plated/dp/B071S5NTDR">Amazon</a></td></tr>
+					<tr data-source="purchased" data-unit="8.99" data-qty="1"><td>Jumper set</td><td class="desc">Servo wiring</td><td class="pn">B07GD2RP9C</td><td class="links"><a href="https://www.amazon.com/EDGELEC-Breadboard-Optional-Assorted-Multicolored/dp/B07GD2RP9C">Amazon</a></td></tr>
 				</tbody>
 
 				<tbody data-group="Hull &amp; sealing">
-					<tr data-source="owned" data-est="" data-qty="1">
-						<td>Large polycarbonate tube</td>
-						<td class="desc">Hull (absorbs a little water)</td>
-						<td class="pn"></td>
-						<td class="links"></td>
-					</tr>
-					<tr data-source="stock" data-est="" data-qty="1">
-						<td>PETG filament</td>
-						<td class="desc">Endcap material</td>
-						<td class="pn"></td>
-						<td class="links"></td>
-					</tr>
-					<tr data-source="purchased" data-unit="14.74" data-qty="1">
-						<td>Gasket O-ring</td>
-						<td class="desc">Gasket</td>
-						<td class="pn">9452K182</td>
-						<td class="links"><a href="https://www.mcmaster.com/9452K182/">McMaster</a></td>
-					</tr>
-					<tr data-source="purchased" data-unit="7.95" data-qty="2" data-flag="Marked not final in BOM.md: confirm">
-						<td>Threaded insert (×5)</td>
-						<td class="desc">Gasket (depends on flow rate)</td>
-						<td class="pn">94459A756</td>
-						<td class="links"><a href="https://www.mcmaster.com/94459A756/">McMaster</a></td>
-					</tr>
-					<tr data-source="tbd" data-est="" data-qty="1">
-						<td>Epoxy (two-part potting / marine)</td>
-						<td class="desc">Potting for glands G3 and G4; low viscosity, bonds to nylon glands and PVC/silicone jackets, 30+ min working time</td>
-						<td class="pn"></td>
-						<td class="links"></td>
-					</tr>
-					<tr data-source="purchased" data-unit="7.79" data-qty="1">
-						<td>Large drybox (Otdorpatio, 200×120×75 mm)</td>
-						<td class="desc">Holds all electronics</td>
-						<td class="pn">B0DX767NP3</td>
-						<td class="links"><a href="https://www.amazon.com/Otdorpatio-Electrical-Waterproof-Electronic-200x120x75mm/dp/B0DX767NP3">Amazon</a></td>
-					</tr>
-					<tr data-source="owned" data-est="" data-qty="">
-						<td>Small dryboxes</td>
-						<td class="desc">Enclosures</td>
-						<td class="pn"></td>
-						<td class="links"></td>
-					</tr>
-					<tr data-source="owned" data-est="" data-qty="2">
-						<td>Foam tubes</td>
-						<td class="desc">Buoyancy</td>
-						<td class="pn"></td>
-						<td class="links"></td>
-					</tr>
+					<tr data-source="purchased" data-unit="14.74" data-qty="1"><td>Gasket O-ring</td><td class="desc">Gasket</td><td class="pn">9452K182</td><td class="links"><a href="https://www.mcmaster.com/9452K182/">McMaster</a></td></tr>
+					<tr data-source="purchased" data-unit="7.95" data-qty="2" data-flag="Confirm before buying"><td>Threaded insert (×5)</td><td class="desc">Gasket</td><td class="pn">94459A756</td><td class="links"><a href="https://www.mcmaster.com/94459A756/">McMaster</a></td></tr>
+					<tr data-source="purchased" data-unit="7.79" data-qty="1"><td>Large drybox</td><td class="desc">Holds all electronics; 200 × 120 × 75 mm</td><td class="pn">B0DX767NP3</td><td class="links"><a href="https://www.amazon.com/Otdorpatio-Electrical-Waterproof-Electronic-200x120x75mm/dp/B0DX767NP3">Amazon</a></td></tr>
+					<tr data-source="owned" data-est="8.99" data-qty="1"><td>Small drybox on buoy</td><td class="desc">Buoy enclosure</td><td class="pn"></td><td class="links"><a href="https://www.amazon.com/Plastic-Containers-Rectangle-Organizer-Collecting/dp/B0D3LT6Z6K">Amazon</a></td></tr>
+					<tr data-source="purchased" data-unit="6.97" data-qty="1"><td>Hot glue</td><td class="desc">Water seal</td><td class="pn">GT10</td><td class="links"><a href="https://www.homedepot.com/p/304678703">Home Depot</a></td></tr>
+					<tr data-source="purchased" data-unit="19.99" data-qty="1"><td>PLA filament</td><td class="desc">Gasket and endcap material</td><td class="pn"></td><td class="links"><a href="https://www.amazon.com/Creality-Filament-Enhanced-Toughness-Accuracy/dp/B0FJ1HVTWG">Amazon</a></td></tr>
+					<tr data-source="purchased" data-unit="4.99" data-qty="1"><td>Rescue Tape</td><td class="desc">Waterproofing</td><td class="pn"></td><td class="links"><a href="https://www.acehardware.com/departments/lighting-and-electrical/cable-management-cable-ties-and-electrical-tape/electrical-tape/1015455">Ace Hardware</a></td></tr>
 				</tbody>
 
 				<tfoot>
-					<tr><td colspan="4">Reimbursed spend (purchased)</td><td class="num" data-bind="purchased">—</td><td colspan="3"></td></tr>
+					<tr><td colspan="4">Purchased</td><td class="num" data-bind="purchased">—</td><td colspan="3"></td></tr>
 					<tr><td colspan="4">Total replication cost (incl. estimates for free parts)</td><td class="num" data-bind="replication">—</td><td colspan="3" data-bind="replication-note"></td></tr>
 				</tfoot>
 			</table>
@@ -806,10 +727,7 @@
 			<span><span class="src purchased">Purchased</span> Bought with course budget</span>
 			<span><span class="src owned">Owned</span> Already owned / borrowed; cost is our estimate</span>
 			<span><span class="src stock">Lab stock</span> Taken from shop stock; cost is our estimate</span>
-			<span><span class="src tbd">TBD</span> Source not recorded yet</span>
 		</div>
-
-		<p style="margin-top:22px"><span class="ph">Optional note on where costs came from (e.g., which retailer listings you used to estimate owned parts) and anything you'd buy differently with a bigger budget.</span></p>
 	</div>
 </section>
 
@@ -826,31 +744,43 @@
 
 		<div class="team reveal">
 			<div class="member">
-				<div class="media-ph"><div><strong>Photo</strong></div></div>
-				<b class="ph">Name</b>
-				<small class="ph">Role / focus areas</small>
+				<img src="images/team-siddhant.jpg" alt="Siddhant" loading="lazy">
+				<b>Siddhant</b>
+				<small>Project Manager, Electrical Integration</small>
 			</div>
 			<div class="member">
-				<div class="media-ph"><div><strong>Photo</strong></div></div>
-				<b class="ph">Name</b>
-				<small class="ph">Role / focus areas</small>
+				<img src="images/team-jack.jpg" alt="Jack" loading="lazy">
+				<b>Jack</b>
+				<small>Technical Documentation, Integration</small>
 			</div>
 			<div class="member">
-				<div class="media-ph"><div><strong>Photo</strong></div></div>
-				<b class="ph">Name</b>
-				<small class="ph">Role / focus areas</small>
+				<img src="images/team-jason.jpg" alt="Jason" loading="lazy">
+				<b>Jason</b>
+				<small>Mechanical Design, Submersion Engineer</small>
 			</div>
 			<div class="member">
-				<div class="media-ph"><div><strong>Photo</strong></div></div>
-				<b class="ph">Name</b>
-				<small class="ph">Role / focus areas</small>
+				<img src="images/team-geraldo.jpg" alt="Geraldo" loading="lazy">
+				<b>Geraldo</b>
+				<small>Mechanical Design, Fluids Engineer</small>
+			</div>
+			<div class="member">
+				<img src="images/team-duc.jpg" alt="Duc" loading="lazy">
+				<b>Duc</b>
+				<small>Software Engineer, Electrical Fabrication</small>
 			</div>
 		</div>
 
 		<div class="subhead">Reflection</div>
 		<div class="grid-2 reveal">
-			<p class="ph">What went well as a team? What would you do differently?</p>
-			<p class="ph">Advice for a team trying to rebuild or extend AATV.</p>
+			<p>One thing that went well as a team is that we measured twice and cut once. We went through 3 different prototypes before we tested our submarine in the water. By the time our submarine was submerged, the electronics were completely safe. One thing we would do differently as a team is to spend more time calculating and calibrating the center of mass.</p>
+			<div class="card">
+				<h3>Advice for rebuilding or extending AATV</h3>
+				<ol class="objectives">
+					<li>Test assumptions early, especially waterproofing, current calculations, and wire gauges.</li>
+					<li>Organize and specialize early. Make sure people have ownership over specific parts.</li>
+					<li>Nail down a full testing area early. Testing in cold, muddy water in the middle of December was not a good idea.</li>
+				</ol>
+			</div>
 		</div>
 	</div>
 </section>
@@ -859,8 +789,23 @@
 
 <footer>
 	<div class="wrap">
-		<span>AATV · Principles of Integrated Engineering · Olin College · Fall 2026</span>
-		<span><a href="https://olincollege.github.io/pie-2026">All PIE 2026 projects</a> · <a href="#top">Back to top ↑</a></span>
+		<div class="foot-cols">
+			<div>
+				<b>AATV</b><br>
+				Principles of Integrated Engineering<br>
+				Olin College · Fall 2026
+			</div>
+			<div>
+				<!-- Replace with your repo URL -->
+				<a href="#software">Source code</a><br>
+				<a href="#bom">Bill of materials</a><br>
+				<a href="https://olincollege.github.io/pie-2026">All PIE 2026 projects</a>
+			</div>
+			<div>
+				<a href="#top">Back to top ↑</a>
+			</div>
+		</div>
+		<img class="foot-photo" src="images/team.jpg" alt="The four team members by the pond, holding the AATV after a test">
 	</div>
 </footer>
 

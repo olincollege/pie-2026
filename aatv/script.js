@@ -105,7 +105,6 @@
 			purchased: allRows.filter((r) => r.dataset.source === "purchased").length,
 			owned: allRows.filter((r) => r.dataset.source === "owned").length,
 			stock: allRows.filter((r) => r.dataset.source === "stock").length,
-			needs: allRows.filter((r) => r.dataset.needs === "1").length,
 		};
 
 		const chips = document.querySelectorAll(".chip");
@@ -128,9 +127,7 @@
 			table.querySelectorAll("tbody").forEach((tbody) => {
 				let visible = 0;
 				tbody.querySelectorAll("tr:not(.group)").forEach((tr) => {
-					const matchFilter =
-						active === "all" ||
-						(active === "needs" ? tr.dataset.needs === "1" : tr.dataset.source === active);
+					const matchFilter = active === "all" || tr.dataset.source === active;
 					const matchSearch = !q || tr.textContent.toLowerCase().includes(q);
 					const show = matchFilter && matchSearch;
 					tr.hidden = !show;
