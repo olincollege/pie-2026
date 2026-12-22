@@ -28,7 +28,7 @@ const subsystemTiles = [
 
 /* Every photo on the Gallery page. The home page slides through them in this same order. */
 const photos = [
-  { src: "images/gallery/team-with-robot.jpg", caption: "The team with the finished robot", alt: "The five team members sitting behind the pink hexapod robot" },
+  { src: "images/gallery/team-with-robot.JPG", caption: "The team with the finished robot", alt: "The five team members sitting behind the pink hexapod robot" },
   { src: "images/gallery/robot-front.jpg", caption: "The finished robot", alt: "Front view of the pink hexapod robot standing on six legs" },
   { src: "images/gallery/robot-meets-dog.jpg", caption: "Meeting a new friend", alt: "The robot raising one leg in front of a golden retriever" },
   { src: "images/gallery/painted-legs-up.jpg", caption: "Freshly painted legs", alt: "The robot on the floor with its six pink legs pointing up" },
